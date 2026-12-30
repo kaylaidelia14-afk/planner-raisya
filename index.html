@@ -1,0 +1,3670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlannerOS 2027 — Blue Cloud Edition</title>
+
+  <!-- Google Fonts: Cormorant Garamond (titles), Caveat (handwriting), Quicksand (clean UI body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"Quicksand"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cloud: {
+              50: '#f7fbff',
+              100: '#ebf4fe',
+              200: '#d6e9fc',
+              300: '#b4d6f8',
+              400: '#88bcf2',
+              500: '#5e9ee8',
+              600: '#3f7ed1',
+              700: '#2d5fa6',
+              800: '#244a82',
+              900: '#1c365d',
+            },
+            cream: {
+              50: '#fffdf9',
+              100: '#faf7f0',
+              200: '#f3ede0',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --vinyl-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14.4' fill='%23202731' stroke='%23ffffff' stroke-opacity='0.85' stroke-width='1.1'/%3E%3Ccircle cx='16' cy='16' r='12.3' fill='none' stroke='%2357687d' stroke-opacity='0.6' stroke-width='0.55'/%3E%3Ccircle cx='16' cy='16' r='10.4' fill='none' stroke='%23788ca4' stroke-opacity='0.5' stroke-width='0.5'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%2357687d' stroke-opacity='0.6' stroke-width='0.55'/%3E%3Cpath d='M8.6 9.8 A10.5 10.5 0 0 1 13.8 6.2' fill='none' stroke='%23ffffff' stroke-opacity='0.28' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M23.4 22.2 A10.5 10.5 0 0 1 18.2 25.8' fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='5.6' fill='%23a9d4fb' stroke='%23dceeff' stroke-width='0.6'/%3E%3Ccircle cx='16' cy='16' r='4.2' fill='none' stroke='%23ffffff' stroke-opacity='0.7' stroke-width='0.55'/%3E%3Ccircle cx='16' cy='16' r='1.45' fill='%23f8fbff' stroke='%235c91c9' stroke-width='0.55'/%3E%3C/svg%3E") 16 16, auto;
+      --vinyl-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14.6' fill='%231a2330' stroke='%239bc9f7' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='12.3' fill='none' stroke='%236c829d' stroke-opacity='0.65' stroke-width='0.6'/%3E%3Ccircle cx='16' cy='16' r='10.3' fill='none' stroke='%2394aec9' stroke-opacity='0.55' stroke-width='0.55'/%3E%3Ccircle cx='16' cy='16' r='8.4' fill='none' stroke='%236c829d' stroke-opacity='0.65' stroke-width='0.6'/%3E%3Cpath d='M8.3 9.5 A10.6 10.6 0 0 1 13.8 5.9' fill='none' stroke='%23ffffff' stroke-opacity='0.38' stroke-width='1.35' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='5.8' fill='%238bc5fa' stroke='%23ffffff' stroke-width='0.75'/%3E%3Ccircle cx='16' cy='16' r='4.3' fill='none' stroke='%23ffffff' stroke-opacity='0.85' stroke-width='0.6'/%3E%3Ccircle cx='16' cy='16' r='1.5' fill='%23ffffff' stroke='%23437bb8' stroke-width='0.6'/%3E%3C/svg%3E") 16 16, pointer;
+    }
+
+    html {
+      background-color: #f4f9ff;
+      cursor: var(--vinyl-cursor);
+    }
+
+    body {
+      cursor: var(--vinyl-cursor);
+      color: #1f3550;
+      font-family: 'Quicksand', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: transparent;
+      position: relative;
+      z-index: 0;
+    }
+
+    /* Interactive cursor fallback before JS custom cursor activates */
+    a, button, [role="button"], select, summary, label[for],
+    input[type="checkbox"], input[type="radio"], input[type="submit"],
+    input[type="button"], input[type="date"], input[type="time"], .clickable {
+      cursor: var(--vinyl-pointer);
+    }
+
+    input[type="text"], input[type="password"], input[type="number"], textarea {
+      cursor: text;
+    }
+
+    /* JS-driven Spinning Vinyl Custom Cursor (Desktop / Fine Pointer) */
+    @media (hover: hover) and (pointer: fine) {
+      body.vinyl-cursor-active,
+      body.vinyl-cursor-active a,
+      body.vinyl-cursor-active button,
+      body.vinyl-cursor-active nav,
+      body.vinyl-cursor-active .nav-btn,
+      body.vinyl-cursor-active [role="button"],
+      body.vinyl-cursor-active select,
+      body.vinyl-cursor-active summary,
+      body.vinyl-cursor-active label,
+      body.vinyl-cursor-active input[type="checkbox"],
+      body.vinyl-cursor-active input[type="radio"],
+      body.vinyl-cursor-active input[type="range"],
+      body.vinyl-cursor-active input[type="date"],
+      body.vinyl-cursor-active input[type="time"],
+      body.vinyl-cursor-active input[type="file"],
+      body.vinyl-cursor-active .clickable,
+      body.vinyl-cursor-active .cork-item,
+      body.vinyl-cursor-active .cork-item:active {
+        cursor: none !important;
+      }
+
+      body.vinyl-cursor-active input[type="text"],
+      body.vinyl-cursor-active input[type="password"],
+      body.vinyl-cursor-active input[type="number"],
+      body.vinyl-cursor-active textarea {
+        cursor: text !important;
+      }
+    }
+
+    #vinyl-custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 32px;
+      height: 32px;
+      margin-left: -16px;
+      margin-top: -16px;
+      pointer-events: none;
+      z-index: 99999;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 0.18s ease;
+    }
+
+    #vinyl-custom-cursor.is-visible {
+      opacity: 1;
+    }
+
+    #vinyl-custom-cursor.is-text-input {
+      opacity: 0.28;
+    }
+
+    #vinyl-custom-cursor .vinyl-disc-wrap {
+      width: 32px;
+      height: 32px;
+      transition: transform 0.22s cubic-bezier(0.22, 1.25, 0.36, 1), filter 0.22s ease;
+      filter: drop-shadow(0 2px 5px rgba(28, 54, 93, 0.28));
+    }
+
+    #vinyl-custom-cursor.is-hovering .vinyl-disc-wrap {
+      transform: scale(1.16);
+      filter: drop-shadow(0 0 8px rgba(136, 188, 242, 0.9));
+    }
+
+    #vinyl-custom-cursor.is-pressed .vinyl-disc-wrap {
+      transform: scale(0.92);
+    }
+
+    #vinyl-custom-cursor .vinyl-disc-svg {
+      width: 32px;
+      height: 32px;
+      display: block;
+      transform-origin: center center;
+    }
+
+    #vinyl-custom-cursor.is-hovering .vinyl-disc-svg {
+      animation: vinylSpin 1.25s linear infinite;
+    }
+
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Blue Gingham Background from ./Latar/ with Soft Translucent White Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: #f6faff;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
+        url('./Latar/_ (10).jpeg'),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Crect width='84' height='84' fill='%23ffffff'/%3E%3Crect x='0' y='0' width='42' height='84' fill='%239ec8f5' fill-opacity='0.48'/%3E%3Crect x='0' y='0' width='84' height='42' fill='%239ec8f5' fill-opacity='0.48'/%3E%3Crect x='0' y='0' width='42' height='42' fill='%237db3ed' fill-opacity='0.22'/%3E%3C/svg%3E");
+      background-repeat: no-repeat, repeat, repeat;
+      background-size: 100% 100%, 350px auto, 84px 84px;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    /* Crisp Translucent White Frosted Cards for High Readability Over Blue Gingham */
+    .cloud-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.90), rgba(246, 251, 255, 0.85));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 10px 28px rgba(62, 108, 162, 0.11),
+        0 2px 8px rgba(62, 108, 162, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      border-radius: 1.35rem;
+    }
+
+    .cloud-card-soft {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 4px 16px rgba(62, 108, 162, 0.08);
+    }
+
+    /* Delicate Thin White Lace Trim (Horizontal & Vertical) */
+    .lace-top {
+      position: relative;
+    }
+    .lace-top::before {
+      content: "";
+      position: absolute;
+      top: -9px;
+      left: 16px;
+      right: 16px;
+      height: 12px;
+      pointer-events: none;
+      opacity: 0.92;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12' viewBox='0 0 28 12'%3E%3Cpath d='M0 12 Q7 0 14 12 Q21 0 28 12 Z' fill='%23ffffff' fill-opacity='0.82' stroke='%23cfe3f9' stroke-width='0.8'/%3E%3Ccircle cx='7' cy='8.2' r='1.35' fill='%23dbeafb'/%3E%3Ccircle cx='21' cy='8.2' r='1.35' fill='%23dbeafb'/%3E%3Ccircle cx='14' cy='5.5' r='0.9' fill='%23ffffff'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 28px 12px;
+    }
+
+    .lace-bottom-divider {
+      height: 12px;
+      width: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12' viewBox='0 0 28 12'%3E%3Cpath d='M0 0 Q7 11 14 0 Q21 11 28 0' fill='none' stroke='%23ffffff' stroke-opacity='0.92' stroke-width='1.4'/%3E%3Ccircle cx='7' cy='3.6' r='1.2' fill='%23ffffff' fill-opacity='0.9'/%3E%3Ccircle cx='21' cy='3.6' r='1.2' fill='%23ffffff' fill-opacity='0.9'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 28px 12px;
+    }
+
+    /* Right-side Vertical White Lace for Corkboard */
+    .lace-right-trim {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 26px;
+      pointer-events: none;
+      z-index: 25;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='32' viewBox='0 0 26 32'%3E%3Cpath d='M26 0 L12 0 Q0 8 12 16 Q0 24 12 32 L26 32 Z' fill='%23ffffff' fill-opacity='0.92'/%3E%3Cpath d='M12 0 Q0 8 12 16 Q0 24 12 32' fill='none' stroke='%23dbeafe' stroke-width='1.1'/%3E%3Ccircle cx='12' cy='8' r='2.1' fill='%23c49a6c' fill-opacity='0.35'/%3E%3Ccircle cx='12' cy='24' r='2.1' fill='%23c49a6c' fill-opacity='0.35'/%3E%3Ccircle cx='18.5' cy='16' r='1.7' fill='%23c49a6c' fill-opacity='0.28'/%3E%3Ccircle cx='18.5' cy='4' r='1' fill='%23dbeafe'/%3E%3Ccircle cx='18.5' cy='28' r='1' fill='%23dbeafe'/%3E%3Cline x1='22' y1='0' x2='22' y2='32' stroke='%23e0effe' stroke-dasharray='2 2' stroke-width='0.9'/%3E%3C/svg%3E");
+      background-repeat: repeat-y;
+      background-size: 26px 32px;
+      filter: drop-shadow(-2px 0 4px rgba(59, 40, 22, 0.22));
+    }
+
+    /* Interactive Layered Keychain */
+    .keychain-anchor {
+      position: fixed;
+      top: -4px;
+      right: 18px;
+      z-index: 45;
+      user-select: none;
+      -webkit-user-select: none;
+      outline: none !important;
+      pointer-events: auto;
+    }
+
+    .keychain-swing-cluster {
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.22, 1.35, 0.36, 1);
+      outline: none !important;
+      will-change: transform;
+    }
+
+    .keychain-swing-cluster:hover {
+      animation: gentleSway 2.4s ease-in-out infinite;
+    }
+
+    .keychain-swing-cluster.swinging {
+      animation: clickSwing 1.35s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    .keychain-charm-layer {
+      transform-origin: top center;
+      filter: drop-shadow(0 9px 14px rgba(34, 71, 118, 0.28));
+      mix-blend-mode: multiply;
+      transition: transform 0.45s cubic-bezier(0.22, 1.25, 0.36, 1);
+      outline: none !important;
+    }
+
+    .keychain-swing-cluster:hover .keychain-charm-layer {
+      transform: rotate(4deg);
+    }
+
+    .keychain-polaroid-layer {
+      transform-origin: top center;
+      filter: drop-shadow(0 8px 14px rgba(34, 71, 118, 0.22));
+      transition: transform 0.45s cubic-bezier(0.22, 1.25, 0.36, 1);
+      outline: none !important;
+    }
+
+    .keychain-swing-cluster:hover .keychain-polaroid-layer {
+      transform: rotate(-4deg) scale(1.03);
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(3.2deg); }
+      75% { transform: rotate(-3.2deg); }
+    }
+
+    @keyframes clickSwing {
+      0% { transform: rotate(0deg); }
+      18% { transform: rotate(-11deg); }
+      38% { transform: rotate(8.5deg); }
+      58% { transform: rotate(-5.5deg); }
+      76% { transform: rotate(3deg); }
+      90% { transform: rotate(-1.2deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .animate-shake {
+      animation: shakeError 0.4s ease-in-out;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Wooden Framed Corkboard Texture */
+    .corkboard-frame {
+      background: linear-gradient(135deg, #c79a6b 0%, #a97848 35%, #bc8d5d 68%, #966639 100%);
+      padding: 14px;
+      border-radius: 1.4rem;
+      box-shadow:
+        0 14px 34px rgba(68, 46, 24, 0.22),
+        inset 0 2px 3px rgba(255, 236, 210, 0.45),
+        inset 0 -3px 6px rgba(72, 42, 16, 0.35);
+      border: 2px solid #8a5b30;
+    }
+
+    .corkboard-surface {
+      position: relative;
+      background-color: #d7b286;
+      background-image:
+        radial-gradient(rgba(138, 92, 47, 0.24) 1px, transparent 1.2px),
+        radial-gradient(rgba(255, 236, 209, 0.32) 1px, transparent 1.2px),
+        radial-gradient(rgba(110, 68, 30, 0.16) 1.5px, transparent 2px),
+        linear-gradient(135deg, rgba(226, 192, 148, 0.72), rgba(203, 160, 112, 0.85));
+      background-size: 14px 14px, 19px 19px, 27px 27px, 100% 100%;
+      background-position: 0 0, 7px 9px, 3px 14px, 0 0;
+      box-shadow: inset 0 4px 16px rgba(82, 49, 20, 0.32);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      min-height: 540px;
+      touch-action: none;
+    }
+
+    /* Corkboard Draggable Items */
+    .cork-item {
+      position: absolute;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      transition: box-shadow 0.2s ease;
+    }
+    .cork-item:active {
+      cursor: grabbing;
+    }
+
+    .cork-sticker-img {
+      filter: drop-shadow(0 6px 10px rgba(48, 32, 16, 0.32));
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(235, 244, 254, 0.45);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(136, 188, 242, 0.65);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(94, 158, 232, 0.85);
+    }
+
+    /* Active nav button */
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(136, 188, 242, 0.35), rgba(255, 255, 255, 0.92));
+      color: #1c365d;
+      border-color: rgba(136, 188, 242, 0.85);
+      box-shadow: 0 6px 16px rgba(94, 158, 232, 0.18);
+      font-weight: 700;
+    }
+
+    /* Custom cute checkboxes */
+    .cloud-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 7px;
+      border: 1.8px solid #88bcf2;
+      background: rgba(255, 255, 255, 0.88);
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .cloud-check:checked {
+      background: linear-gradient(135deg, #68a6ec, #4987d6);
+      border-color: #4987d6;
+    }
+    .cloud-check:checked::after {
+      content: "";
+      width: 10px;
+      height: 6px;
+      border-left: 2.2px solid #ffffff;
+      border-bottom: 2.2px solid #ffffff;
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    /* Focus rings neat & soft */
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #68a6ec !important;
+      box-shadow: 0 0 0 3px rgba(136, 188, 242, 0.28);
+    }
+
+    /* Toast animation */
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter {
+      animation: toastSlideIn 0.3s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+    }
+
+    /* =========================================================
+       FLOATING CAT MASCOT COMPANION (BOTTOM-RIGHT)
+       ========================================================= */
+    #cat-companion-root {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 48;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #cat-speech-bubble {
+      pointer-events: auto;
+      max-width: 225px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid #cde3fa;
+      box-shadow: 0 8px 22px rgba(62, 108, 162, 0.16);
+      border-radius: 1.1rem 1.1rem 0.25rem 1.1rem;
+      padding: 9px 13px;
+      margin-bottom: 6px;
+      margin-right: 8px;
+      color: #1f3550;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(8px) scale(0.92);
+      transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+
+    #cat-speech-bubble.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    #cat-pet-stage {
+      pointer-events: auto;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    #cat-pet-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      outline: none !important;
+      filter: drop-shadow(0 8px 14px rgba(52, 95, 148, 0.20));
+      transition: transform 0.25s cubic-bezier(0.22, 1.3, 0.36, 1);
+    }
+
+    #cat-pet-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    #cat-pet-btn.cat-bouncing {
+      animation: catBounce 0.58s cubic-bezier(0.22, 1.45, 0.36, 1);
+    }
+
+    @keyframes catBounce {
+      0% { transform: translateY(0) scale(1, 1); }
+      22% { transform: translateY(-13px) scale(0.95, 1.07); }
+      48% { transform: translateY(2px) scale(1.06, 0.94); }
+      72% { transform: translateY(-5px) scale(0.98, 1.03); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    /* Idle Tail Wag */
+    #cat-tail {
+      transform-origin: 83px 86px;
+      animation: catTailWag 3.2s ease-in-out infinite;
+    }
+    #cat-pet-svg[data-mood="happy"] #cat-tail {
+      animation: catTailWag 0.95s ease-in-out infinite;
+    }
+    #cat-pet-svg[data-mood="sleepy"] #cat-tail {
+      animation: catTailWag 5.5s ease-in-out infinite;
+    }
+    @keyframes catTailWag {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(10deg); }
+      70% { transform: rotate(-7deg); }
+    }
+
+    /* Head Group Tilt when Cheering / Encouraging */
+    #cat-head-group {
+      transform-origin: 55px 52px;
+      transition: transform 0.35s cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+    #cat-pet-svg[data-mood="cheer"] #cat-head-group {
+      transform: rotate(-8deg) translate(-1px, 1px);
+    }
+    #cat-pet-svg[data-mood="surprised"] #cat-head-group {
+      transform: translateY(-2px);
+    }
+
+    /* Natural Periodic Blink for Normal Eyes */
+    #cat-eyes-blink {
+      transform-origin: 55px 46px;
+      animation: catBlink 4.6s infinite;
+    }
+    @keyframes catBlink {
+      0%, 92%, 96%, 100% { transform: scaleY(1); }
+      94% { transform: scaleY(0.08); }
+    }
+
+    /* Expression Layer Visibility */
+    #cat-pet-svg .cat-expr { display: none; }
+    #cat-pet-svg[data-mood="normal"] .cat-expr-normal { display: inline; }
+    #cat-pet-svg[data-mood="happy"] .cat-expr-happy { display: inline; }
+    #cat-pet-svg[data-mood="sleepy"] .cat-expr-sleepy { display: inline; }
+    #cat-pet-svg[data-mood="surprised"] .cat-expr-surprised { display: inline; }
+    #cat-pet-svg[data-mood="cheer"] .cat-expr-cheer { display: inline; }
+
+    /* Floating Hearts & Zzz Bubbles */
+    @keyframes floatUpSoft {
+      0% { opacity: 0; transform: translateY(4px) scale(0.8); }
+      30% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-12px) scale(1.08); }
+    }
+    .cat-float-heart {
+      animation: floatUpSoft 1.8s ease-out infinite;
+    }
+    .cat-float-zzz-1 {
+      animation: floatUpSoft 2.4s ease-out infinite;
+    }
+    .cat-float-zzz-2 {
+      animation: floatUpSoft 2.4s ease-out 0.9s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cloud-200 selection:text-cloud-900">
+  <!-- Custom Spinning Vinyl Record Cursor (JS + CSS Smooth Hover Rotation) -->
+  <div id="vinyl-custom-cursor" aria-hidden="true">
+    <div class="vinyl-disc-wrap">
+      <svg class="vinyl-disc-svg" width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="14.5" fill="#1e252f" stroke="#ffffff" stroke-opacity="0.9" stroke-width="1.2"/>
+        <circle cx="16" cy="16" r="12.3" fill="none" stroke="#5d7088" stroke-opacity="0.65" stroke-width="0.55"/>
+        <circle cx="16" cy="16" r="10.4" fill="none" stroke="#859bb5" stroke-opacity="0.55" stroke-width="0.5"/>
+        <circle cx="16" cy="16" r="8.5" fill="none" stroke="#5d7088" stroke-opacity="0.65" stroke-width="0.55"/>
+        <!-- Glossy vinyl light arcs (clearly visible when spinning!) -->
+        <path d="M8.1 9.6 A10.7 10.7 0 0 1 14.1 5.8" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M23.9 22.4 A10.7 10.7 0 0 1 17.9 26.2" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1.25" stroke-linecap="round"/>
+        <!-- Pastel Baby-Blue Center Label -->
+        <circle cx="16" cy="16" r="5.7" fill="#a9d4fb" stroke="#e4f2ff" stroke-width="0.65"/>
+        <circle cx="16" cy="16" r="4.3" fill="none" stroke="#ffffff" stroke-opacity="0.78" stroke-width="0.55"/>
+        <!-- Subtle label detail dot so spin rotation is unmistakably smooth -->
+        <circle cx="16" cy="12.7" r="0.85" fill="#ffffff" fill-opacity="0.95"/>
+        <!-- Center Spindle Hole -->
+        <circle cx="16" cy="16" r="1.45" fill="#f8fbff" stroke="#5289c4" stroke-width="0.55"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LOCK SCREEN (NO MUSIC / NO AUDIO)
+       ========================================================= -->
+  <section id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-500">
+    <div class="absolute inset-0 bg-cloud-100/45 backdrop-blur-md"></div>
+
+    <div id="lock-card" class="relative w-full max-w-md cloud-card lace-top p-8 sm:p-10 text-center">
+      <!-- Dainty Cloud + Floral SVG Crest -->
+      <div class="mx-auto mb-4 w-20 h-20 rounded-full bg-gradient-to-br from-white/95 to-cloud-100/90 border border-white shadow-md flex items-center justify-center animate-float">
+        <svg class="w-11 h-11 text-cloud-500" viewBox="0 0 64 64" fill="none">
+          <path d="M18 44h28a10 10 0 0 0 2-19.8A14 14 0 0 0 21.5 21 9.5 9.5 0 0 0 18 44Z" fill="#dbeafe" stroke="#5e9ee8" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M32 10l1.4 3.6L37 15l-3.6 1.4L32 20l-1.4-3.6L27 15l3.6-1.4L32 10Z" fill="#88bcf2"/>
+          <circle cx="46" cy="14" r="2" fill="#b4d6f8"/>
+          <circle cx="17" cy="17" r="1.8" fill="#b4d6f8"/>
+          <path d="M27 33c1.5 1.8 3.3 2.5 5 2.5s3.5-.7 5-2.5" stroke="#3f7ed1" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="26.5" cy="29" r="1.4" fill="#3f7ed1"/>
+          <circle cx="37.5" cy="29" r="1.4" fill="#3f7ed1"/>
+        </svg>
+      </div>
+
+      <p class="font-hand text-xl text-cloud-600 tracking-wide mb-0.5">welcome back to your soft space ☁️</p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-bold text-cloud-900 tracking-tight">PlannerOS 2027</h1>
+      <p class="text-xs uppercase tracking-[0.22em] text-cloud-600/80 mt-1 mb-5">Blue Cloud Edition · Versi 2</p>
+
+      <div class="lace-bottom-divider mb-5 opacity-85"></div>
+
+      <form id="lock-form" class="space-y-4 text-left">
+        <div>
+          <label for="lock-password-input" class="block text-xs font-semibold uppercase tracking-wider text-cloud-700 mb-1.5">
+            Kata Sandi Pribadi
+          </label>
+          <div class="relative">
+            <input
+              id="lock-password-input"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Masukkan kata sandi..."
+              class="w-full rounded-2xl bg-white/85 border border-cloud-200 px-4 py-3 pr-11 text-sm font-medium text-cloud-900 placeholder:text-cloud-400"
+            />
+            <button
+              type="button"
+              id="toggle-lock-pw"
+              title="Tampilkan / Sembunyikan kata sandi"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-cloud-500 hover:text-cloud-700 p-1"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <p id="lock-error" class="hidden text-xs text-rose-500 font-semibold mt-1.5">Kata sandi belum cocok, coba lagi ya ☁️</p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-2xl bg-gradient-to-r from-cloud-500 to-cloud-600 hover:from-cloud-600 hover:to-cloud-700 text-white font-semibold text-sm shadow-lg shadow-cloud-400/30 transition-all active:scale-[0.98]"
+        >
+          Buka Planner 2027 ✨
+        </button>
+      </form>
+
+      <p id="lock-hint-text" class="mt-4 text-xs text-cloud-600/85">
+        Kata sandi bawaan: <span class="font-bold text-cloud-800 bg-cloud-100/90 px-2 py-0.5 rounded-full">2027</span> · Bisa diganti kapan saja di Pengaturan
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTERACTIVE LAYERED KEYCHAIN (TOP-RIGHT CORNER)
+       ========================================================= -->
+  <div id="keychain-wrapper" class="keychain-anchor hidden outline-none focus:outline-none" tabindex="-1">
+    <div id="keychain-cluster" class="keychain-swing-cluster relative flex flex-col items-center outline-none focus:outline-none">
+      <!-- Metallic Main Clasp & Ring (Single Unified Anchor Point) -->
+      <svg class="w-11 h-12 -mb-3 relative z-30 drop-shadow-md pointer-events-none" viewBox="0 0 48 54" fill="none">
+        <!-- Carabiner / Clasp -->
+        <rect x="16" y="3" width="16" height="24" rx="8" stroke="url(#silverGrad)" stroke-width="3.6" fill="none"/>
+        <line x1="29" y1="12" x2="32" y2="19" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+        <!-- Main Split Ring joining Polaroid & Charm -->
+        <circle cx="24" cy="36" r="10.5" stroke="url(#silverGrad)" stroke-width="3.2" fill="none"/>
+        <circle cx="24" cy="36" r="8.8" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.9" fill="none"/>
+        <!-- Small jump rings -->
+        <ellipse cx="18" cy="46" rx="2.5" ry="4" stroke="#94a3b8" stroke-width="1.8" fill="none"/>
+        <ellipse cx="29" cy="47" rx="2.5" ry="4.2" stroke="#94a3b8" stroke-width="1.8" fill="none"/>
+        <defs>
+          <linearGradient id="silverGrad" x1="12" y1="4" x2="36" y2="46" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#f8fafc"/>
+            <stop offset="0.45" stop-color="#94a3b8"/>
+            <stop offset="0.8" stop-color="#e2e8f0"/>
+            <stop offset="1" stop-color="#64748b"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- Layered Hanging Items from the Same Ring -->
+      <div class="relative w-40 h-44 sm:w-44 sm:h-48 outline-none focus:outline-none">
+        <!-- Layer 1 (Back/Side & Slightly Larger, Dangling Lower): Decorative Charm from ./Keychain/ -->
+        <img
+          id="keychain-charm-img"
+          src="./Keychain/fffff.png"
+          onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./keychain/fffff.png';}"
+          alt="Keychain Charm"
+          draggable="false"
+          class="keychain-charm-layer absolute -right-2 top-0 w-36 h-36 sm:w-40 sm:h-40 object-contain z-10 pointer-events-none select-none outline-none focus:outline-none"
+        />
+
+        <!-- Layer 2 (Front-Left): Interactive Mini Polaroid Frame -->
+        <div
+          id="keychain-polaroid-btn"
+          role="button"
+          tabindex="-1"
+          title="Klik untuk ganti foto polaroid · Geser untuk ayunkan"
+          class="keychain-polaroid-layer clickable absolute left-0 top-1 z-20 w-[92px] sm:w-[100px] bg-white p-1.5 pb-4 rounded-[6px] border border-cloud-100 -rotate-[7deg] outline-none focus:outline-none group"
+        >
+          <!-- Tiny eyelet hole at top of polaroid -->
+          <span class="block w-2 h-2 rounded-full bg-cloud-200 border border-slate-300 mx-auto -mt-0.5 mb-1"></span>
+          <div class="w-full aspect-[4/4.6] overflow-hidden rounded-[3px] bg-cloud-100 relative">
+            <img
+              id="keychain-photo-img"
+              src="./Keychain/9213a9c5-d678-4c70-b3ed-57ef9d7ea89f.JPG"
+              onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./keychain/9213a9c5-d678-4c70-b3ed-57ef9d7ea89f.JPG';}"
+              alt="Foto Keychain"
+              draggable="false"
+              class="w-full h-full object-cover select-none transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+          <p id="keychain-caption" class="font-hand text-[13px] leading-none text-cloud-800 text-center mt-1.5 truncate">2027 vibes ☁️</p>
+        </div>
+
+        <!-- Hover Mini Controls under Polaroid -->
+        <div class="absolute left-0 top-[142px] sm:top-[152px] z-30 flex items-center gap-1 opacity-80 hover:opacity-100 transition-opacity">
+          <button
+            type="button"
+            id="keychain-cycle-btn"
+            title="Ganti foto berikutnya"
+            class="px-2 py-0.5 rounded-full bg-white/90 hover:bg-cloud-100 border border-cloud-200 text-[10px] font-bold text-cloud-700 shadow-sm outline-none focus:outline-none"
+          >
+            ↻ <span id="keychain-counter">1/1</span>
+          </button>
+          <label
+            for="keychain-upload-input"
+            title="Tambah foto sendiri ke keychain"
+            class="clickable px-2 py-0.5 rounded-full bg-cloud-500 hover:bg-cloud-600 text-white text-[10px] font-bold shadow-sm outline-none focus:outline-none"
+          >
+            + Foto
+          </label>
+          <input id="keychain-upload-input" type="file" accept="image/*" class="hidden" />
+          <button
+            type="button"
+            id="keychain-del-btn"
+            title="Hapus foto kustom ini"
+            class="hidden px-1.5 py-0.5 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-500 text-[10px] font-bold shadow-sm outline-none focus:outline-none"
+          >
+            ×
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN PLANNER APP SHELL
+       ========================================================= -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+    <!-- Left Sidebar (Desktop) / Top Header + Nav (Mobile) -->
+    <aside class="lg:w-64 lg:min-h-screen lg:sticky lg:top-0 lg:self-start p-3 sm:p-4 z-30">
+      <div class="cloud-card lace-top p-4 sm:p-5 flex flex-col gap-4">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between lg:block pr-24 lg:pr-0">
+          <div>
+            <p class="font-hand text-lg text-cloud-600 leading-none">dreaming softly in</p>
+            <h2 class="font-serif text-3xl font-bold text-cloud-900 leading-tight">PlannerOS <span class="text-cloud-500">2027</span></h2>
+            <p class="text-[11px] text-cloud-600/80 font-medium">Blue Cloud Edition · Auto-Save</p>
+          </div>
+        </div>
+
+        <div class="lace-bottom-divider opacity-80 hidden lg:block"></div>
+
+        <!-- Navigation Menu -->
+        <nav id="main-nav" class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <button data-tab="beranda" class="nav-btn active flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-cloud-800 hover:bg-white/75 transition-all whitespace-nowrap">
+            <span>☁️</span><span>Beranda &amp; Daily</span>
+          </button>
+          <button data-tab="reading" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-cloud-800 hover:bg-white/75 transition-all whitespace-nowrap">
+            <span>📖</span><span>Reading List</span>
+          </button>
+          <button data-tab="corkboard" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-cloud-800 hover:bg-white/75 transition-all whitespace-nowrap">
+            <span>📌</span><span>Jurnal &amp; Corkboard</span>
+          </button>
+          <button data-tab="money" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-cloud-800 hover:bg-white/75 transition-all whitespace-nowrap">
+            <span>💳</span><span>Money &amp; Hutang</span>
+          </button>
+          <button data-tab="ibadah" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-cloud-800 hover:bg-white/75 transition-all whitespace-nowrap">
+            <span>🌙</span><span>Ibadah Checklist</span>
+          </button>
+          <button data-tab="karir" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-cloud-800 hover:bg-white/75 transition-all whitespace-nowrap">
+            <span>💼</span><span>Karir 2027</span>
+          </button>
+          <button data-tab="skripsi" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-cloud-800 hover:bg-white/75 transition-all whitespace-nowrap">
+            <span>🎓</span><span>Skripsi Tracker</span>
+          </button>
+        </nav>
+
+        <!-- Bottom Quick Actions -->
+        <div class="hidden lg:flex flex-col gap-2 pt-3 border-t border-cloud-200/70">
+          <div class="bg-cloud-50/85 rounded-xl p-3 border border-white">
+            <p class="font-hand text-base text-cloud-700 leading-snug">
+              "2027: langkah lembut, hati tenang, bertumbuh setiap hari." 💙
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button id="open-pw-modal-btn" type="button" class="flex-1 text-xs font-semibold py-2 px-2.5 rounded-xl bg-white/80 hover:bg-white border border-cloud-200 text-cloud-700 transition">
+              🔑 Sandi
+            </button>
+            <button id="lock-now-btn" type="button" class="flex-1 text-xs font-semibold py-2 px-2.5 rounded-xl bg-cloud-100/90 hover:bg-cloud-200/80 border border-cloud-200 text-cloud-800 transition">
+              🔒 Kunci
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Content -->
+    <main class="flex-1 p-3 sm:p-5 lg:p-7 lg:pr-44 max-w-6xl w-full mx-auto pb-20">
+      <!-- Mobile quick security bar -->
+      <div class="flex lg:hidden justify-end gap-2 mb-3 pr-36">
+        <button id="open-pw-modal-btn-m" type="button" class="text-xs font-semibold py-1.5 px-3 rounded-full bg-white/80 border border-cloud-200 text-cloud-700 shadow-sm">🔑 Sandi</button>
+        <button id="lock-now-btn-m" type="button" class="text-xs font-semibold py-1.5 px-3 rounded-full bg-cloud-100/90 border border-cloud-200 text-cloud-800 shadow-sm">🔒 Kunci</button>
+      </div>
+
+      <!-- =====================================================
+           TAB 1: BERANDA / DAILY PLANNER
+           ===================================================== -->
+      <section id="tab-beranda" class="tab-panel space-y-5">
+        <header class="cloud-card lace-top p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="font-hand text-xl text-cloud-600">daily sanctuary · 2027</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-cloud-900">Beranda &amp; Daily Planner</h1>
+            <p id="daily-selected-label" class="text-sm text-cloud-700 font-medium mt-0.5">Jumat, 1 Januari 2027</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-white/85 border border-cloud-200 text-xs font-bold text-cloud-700 shadow-sm">
+              Tugas Selesai: <span id="daily-stat-done">0/0</span>
+            </span>
+            <span class="px-3.5 py-1.5 rounded-full bg-cloud-100/85 border border-white text-xs font-bold text-cloud-800 shadow-sm">
+              Mood: <span id="daily-stat-mood">Belum dipilih</span>
+            </span>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <!-- Calendar 2027 -->
+          <div class="xl:col-span-5 cloud-card p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 id="daily-cal-month-title" class="font-serif text-2xl font-bold text-cloud-900">Januari 2027</h3>
+                <p class="text-xs text-cloud-600">Klik tanggal untuk membuka catatan &amp; tugas</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="daily-cal-prev" type="button" class="w-8 h-8 rounded-xl bg-white/85 hover:bg-cloud-100 border border-cloud-200 text-cloud-800 font-bold">‹</button>
+                <button id="daily-cal-next" type="button" class="w-8 h-8 rounded-xl bg-white/85 hover:bg-cloud-100 border border-cloud-200 text-cloud-800 font-bold">›</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-cloud-600 uppercase mb-2">
+              <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+            </div>
+            <div id="daily-cal-grid" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+
+          <!-- Right Column: Mood Tracker + Daily Tasks -->
+          <div class="xl:col-span-7 space-y-5">
+            <!-- Daily Mood Tracker -->
+            <div class="cloud-card p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-serif text-2xl font-bold text-cloud-900">Mood Tracker Harian</h3>
+                <span class="font-hand text-lg text-cloud-600">bagaimana perasaanmu?</span>
+              </div>
+              <div id="daily-mood-buttons" class="grid grid-cols-5 gap-2"></div>
+              <div class="mt-3">
+                <input
+                  id="daily-mood-note"
+                  type="text"
+                  placeholder="Tulis satu kalimat tentang perasaanmu hari ini..."
+                  class="w-full rounded-xl bg-white/85 border border-cloud-200 px-3.5 py-2 text-sm text-cloud-900 placeholder:text-cloud-400"
+                />
+              </div>
+            </div>
+
+            <!-- Daily Tasks -->
+            <div class="cloud-card p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-serif text-2xl font-bold text-cloud-900">Daily Tasks</h3>
+                <span id="daily-task-pct" class="text-xs font-bold px-2.5 py-1 rounded-full bg-cloud-100 text-cloud-800">0%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-cloud-100 overflow-hidden mb-4">
+                <div id="daily-task-bar" class="h-full bg-gradient-to-r from-cloud-400 to-cloud-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+
+              <form id="daily-task-form" class="flex flex-col sm:flex-row gap-2 mb-4">
+                <input id="daily-task-input" type="text" required placeholder="Tambah tugas untuk tanggal ini..." class="flex-1 rounded-xl bg-white/85 border border-cloud-200 px-3.5 py-2.5 text-sm text-cloud-900 placeholder:text-cloud-400" />
+                <select id="daily-task-priority" class="rounded-xl bg-white/85 border border-cloud-200 px-3 py-2.5 text-xs font-semibold text-cloud-800">
+                  <option value="santuy">☁️ Santai</option>
+                  <option value="penting">✨ Penting</option>
+                  <option value="prioritas">💙 Prioritas</option>
+                </select>
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-cloud-500 hover:bg-cloud-600 text-white text-sm font-semibold shadow-sm transition">
+                  + Tambah
+                </button>
+              </form>
+
+              <ul id="daily-task-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual Notes (Dua Kolom Catatan Cepat) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="cloud-card lace-top p-5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-2xl font-bold text-cloud-900">Catatan Cepat I</h3>
+              <span class="font-hand text-base text-cloud-600">ide &amp; pengingat ☁️</span>
+            </div>
+            <textarea id="dual-note-left" rows="5" placeholder="Tulis ide mendadak, link penting, atau hal yang tidak boleh lupa..." class="w-full rounded-xl bg-white/80 border border-cloud-200 p-3.5 text-sm text-cloud-900 placeholder:text-cloud-400 resize-y"></textarea>
+            <p class="text-[11px] text-cloud-500 mt-1.5 text-right">Tersimpan otomatis per tanggal</p>
+          </div>
+          <div class="cloud-card lace-top p-5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-2xl font-bold text-cloud-900">Catatan Cepat II</h3>
+              <span class="font-hand text-base text-cloud-600">syukur &amp; afirmasi 💙</span>
+            </div>
+            <textarea id="dual-note-right" rows="5" placeholder="Hal kecil apa yang kamu syukuri hari ini? Tulis afirmasi hangat untuk dirimu..." class="w-full rounded-xl bg-white/80 border border-cloud-200 p-3.5 text-sm text-cloud-900 placeholder:text-cloud-400 resize-y"></textarea>
+            <p class="text-[11px] text-cloud-500 mt-1.5 text-right">Tersimpan otomatis per tanggal</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 2: READING LIST & REFLEKSI BUKU
+           ===================================================== -->
+      <section id="tab-reading" class="tab-panel hidden space-y-5">
+        <header class="cloud-card lace-top p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="font-hand text-xl text-cloud-600">growing mind · 2027 library</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-cloud-900">Reading List &amp; Refleksi Buku</h1>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <span class="px-3.5 py-1.5 rounded-full bg-white/85 border border-cloud-200 text-xs font-bold text-cloud-700">Total: <span id="read-stat-total">0</span></span>
+            <span class="px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700">Selesai: <span id="read-stat-done">0</span></span>
+          </div>
+        </header>
+
+        <!-- Reading Mood Tracker -->
+        <div class="cloud-card p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-cloud-900">Mood Tracker Membaca</h3>
+              <p class="text-xs text-cloud-600">Pilih mood membacamu hari ini supaya planner bisa menemanimu</p>
+            </div>
+            <span class="font-hand text-lg text-cloud-600">pelan-pelan tetap bertumbuh ✨</span>
+          </div>
+          <div id="reading-mood-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+          <!-- Warm Motivation Box (Shown on "Lagi Males" or "Kurang Mood") -->
+          <div id="reading-motivation-box" class="hidden mt-4 rounded-2xl bg-gradient-to-br from-cream-50/95 via-cloud-50/95 to-cloud-100/90 border-2 border-cloud-300/80 p-5 shadow-md">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl shadow-sm shrink-0">🧸</div>
+              <div class="flex-1">
+                <p class="font-hand text-xl text-cloud-700 font-bold mb-1">Pelukan Hangat untuk Versi Terbaikmu di 2027 💙</p>
+                <p id="reading-motivation-text" class="text-sm text-cloud-900 leading-relaxed"></p>
+                <div class="mt-3 flex flex-wrap items-center gap-2">
+                  <button id="shuffle-reading-quote" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white hover:bg-cloud-100 border border-cloud-200 text-cloud-700 shadow-sm transition">
+                    ✨ Pesan Hangat Lainnya
+                  </button>
+                  <span class="text-xs text-cloud-600 font-medium">Target mini: cukup 2–5 halaman saja hari ini ☁️</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Book + Book List -->
+        <div class="cloud-card p-5 space-y-4">
+          <h3 class="font-serif text-2xl font-bold text-cloud-900">Daftar Buku 2027</h3>
+          <form id="book-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input id="book-title-input" type="text" required placeholder="Judul Buku..." class="sm:col-span-5 rounded-xl bg-white/85 border border-cloud-200 px-3.5 py-2.5 text-sm text-cloud-900" />
+            <input id="book-author-input" type="text" required placeholder="Penulis..." class="sm:col-span-3 rounded-xl bg-white/85 border border-cloud-200 px-3.5 py-2.5 text-sm text-cloud-900" />
+            <select id="book-status-input" class="sm:col-span-2 rounded-xl bg-white/85 border border-cloud-200 px-3 py-2.5 text-xs font-semibold text-cloud-800">
+              <option value="Ingin Dibaca">📌 Ingin Dibaca</option>
+              <option value="Sedang Dibaca">📖 Sedang Dibaca</option>
+              <option value="Selesai">✅ Selesai</option>
+            </select>
+            <button type="submit" class="sm:col-span-2 rounded-xl bg-cloud-500 hover:bg-cloud-600 text-white text-sm font-semibold py-2.5 px-4 shadow-sm transition">
+              + Tambah
+            </button>
+          </form>
+
+          <!-- Filter Chips -->
+          <div class="flex flex-wrap gap-2" id="book-filter-bar">
+            <button data-filter="all" class="book-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-cloud-500 text-white">Semua</button>
+            <button data-filter="Sedang Dibaca" class="book-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-white/80 text-cloud-700 border border-cloud-200">Sedang Dibaca</button>
+            <button data-filter="Ingin Dibaca" class="book-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-white/80 text-cloud-700 border border-cloud-200">Ingin Dibaca</button>
+            <button data-filter="Selesai" class="book-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-white/80 text-cloud-700 border border-cloud-200">Selesai</button>
+          </div>
+
+          <div id="book-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Book Reflection Box at the Bottom -->
+        <div class="cloud-card lace-top p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <p class="font-hand text-lg text-cloud-600">refleksi &amp; pelajaran berharga ✍️</p>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cloud-900">Poin penting apa yang aku dapat dari baca buku ini?</h3>
+            </div>
+            <select id="reflection-book-select" class="rounded-xl bg-white/90 border border-cloud-200 px-3.5 py-2 text-xs font-bold text-cloud-800 max-w-xs"></select>
+          </div>
+          <textarea
+            id="book-reflection-textarea"
+            rows="5"
+            placeholder="Catat kutipan favorit, insight penting, atau hal yang ingin langsung kamu terapkan dalam hidup di 2027..."
+            class="w-full rounded-2xl bg-white/85 border border-cloud-200 p-4 text-sm text-cloud-900 placeholder:text-cloud-400 leading-relaxed"
+          ></textarea>
+          <div class="flex items-center justify-between mt-3">
+            <span class="text-xs text-cloud-600">Refleksi tersimpan terpisah untuk setiap buku</span>
+            <button id="save-reflection-btn" type="button" class="px-4 py-2 rounded-xl bg-cloud-500 hover:bg-cloud-600 text-white text-xs font-bold shadow-sm transition">
+              💾 Simpan Refleksi
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 3: JURNAL & PAPAN CORKBOARD INTERAKTIF
+           ===================================================== -->
+      <section id="tab-corkboard" class="tab-panel hidden space-y-5">
+        <header class="cloud-card lace-top p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="font-hand text-xl text-cloud-600">memories, notes &amp; stickers 📌</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-cloud-900">Jurnal &amp; Papan Corkboard Interaktif</h1>
+            <p class="text-xs text-cloud-600 mt-0.5">Geser bebas (drag &amp; drop) semua catatan, foto polaroid, dan stiker — posisi tersimpan otomatis!</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="open-note-modal-btn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200/80 border border-amber-300 text-amber-900 text-xs font-bold shadow-sm transition">
+              📝 + Pin Catatan
+            </button>
+            <button id="open-photo-modal-btn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-cloud-100 border border-cloud-300 text-cloud-800 text-xs font-bold shadow-sm transition">
+              📷 + Tambah Foto
+            </button>
+            <label for="cork-sticker-upload" class="clickable px-3.5 py-2 rounded-xl bg-cloud-500 hover:bg-cloud-600 text-white text-xs font-bold shadow-sm transition">
+              ✨ + Tambah Stiker
+            </label>
+            <input id="cork-sticker-upload" type="file" accept="image/*" class="hidden" />
+          </div>
+        </header>
+
+        <!-- Wooden-Framed Corkboard with Delicate White Lace on Right Side -->
+        <div class="corkboard-frame">
+          <div id="corkboard-canvas" class="corkboard-surface">
+            <!-- White Lace Accent on Right Edge -->
+            <div class="lace-right-trim" aria-hidden="true"></div>
+            <!-- Decorative top-left header label pinned to cork -->
+            <div class="absolute top-3 left-4 z-10 pointer-events-none opacity-80">
+              <span class="font-hand text-xl text-amber-950/75 bg-cream-50/75 px-3 py-0.5 rounded-full shadow-sm">my 2027 blue cloud board ☁️</span>
+            </div>
+            <!-- Draggable Items Rendered Here -->
+            <div id="corkboard-items-layer" class="relative w-full h-full min-h-[540px]"></div>
+          </div>
+        </div>
+
+        <!-- Mini Daily Journal Entries Below Corkboard -->
+        <div class="cloud-card p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-cloud-900">Catatan Jurnal Harian</h3>
+              <p class="text-xs text-cloud-600">Ruang menulis bebas untuk cerita, doa, atau refleksi panjang</p>
+            </div>
+            <span class="font-hand text-lg text-cloud-600">dear diary, 2027...</span>
+          </div>
+          <form id="journal-form" class="space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input id="journal-title-input" type="text" required placeholder="Judul Jurnal..." class="sm:col-span-2 rounded-xl bg-white/85 border border-cloud-200 px-3.5 py-2.5 text-sm text-cloud-900" />
+              <input id="journal-date-input" type="date" value="2027-01-01" class="rounded-xl bg-white/85 border border-cloud-200 px-3.5 py-2.5 text-sm text-cloud-900" />
+            </div>
+            <textarea id="journal-body-input" rows="3" required placeholder="Ceritakan harimu dengan jujur dan lembut..." class="w-full rounded-xl bg-white/85 border border-cloud-200 p-3.5 text-sm text-cloud-900"></textarea>
+            <div class="flex justify-end">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-cloud-500 hover:bg-cloud-600 text-white text-xs font-bold shadow-sm transition">
+                + Simpan Entri Jurnal
+              </button>
+            </div>
+          </form>
+          <div id="journal-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 4: MONEY MANAGEMENT & CATATAN HUTANG
+           ===================================================== -->
+      <section id="tab-money" class="tab-panel hidden space-y-5">
+        <header class="cloud-card lace-top p-5 sm:p-6">
+          <p class="font-hand text-xl text-cloud-600">mindful finance · 2027</p>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-cloud-900">Money Management &amp; Catatan Hutang</h1>
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="cloud-card p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-600">Total Pemasukan</p>
+            <p id="money-total-in" class="font-serif text-3xl font-bold text-cloud-900 mt-1">Rp 0</p>
+          </div>
+          <div class="cloud-card p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-rose-500">Total Pengeluaran</p>
+            <p id="money-total-out" class="font-serif text-3xl font-bold text-cloud-900 mt-1">Rp 0</p>
+          </div>
+          <div class="cloud-card p-5 bg-gradient-to-br from-cloud-50/90 to-cloud-100/85">
+            <p class="text-xs font-bold uppercase tracking-wider text-cloud-600">Saldo Bersih</p>
+            <p id="money-net-balance" class="font-serif text-3xl font-bold text-cloud-900 mt-1">Rp 0</p>
+          </div>
+        </div>
+
+        <!-- Income / Expense Tracker -->
+        <div class="cloud-card p-5 space-y-4">
+          <h3 class="font-serif text-2xl font-bold text-cloud-900">Pencatatan Pemasukan &amp; Pengeluaran</h3>
+          <form id="tx-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <select id="tx-type" class="sm:col-span-2 rounded-xl bg-white/85 border border-cloud-200 px-3 py-2.5 text-xs font-bold text-cloud-800">
+              <option value="expense">💸 Pengeluaran</option>
+              <option value="income">✨ Pemasukan</option>
+            </select>
+            <input id="tx-desc" type="text" required placeholder="Keterangan (mis: Kopi, Gaji)..." class="sm:col-span-4 rounded-xl bg-white/85 border border-cloud-200 px-3.5 py-2.5 text-sm text-cloud-900" />
+            <input id="tx-category" type="text" placeholder="Kategori (Makan, Transport...)" class="sm:col-span-2 rounded-xl bg-white/85 border border-cloud-200 px-3 py-2.5 text-sm text-cloud-900" />
+            <input id="tx-amount" type="number" min="1" required placeholder="Nominal (Rp)" class="sm:col-span-2 rounded-xl bg-white/85 border border-cloud-200 px-3 py-2.5 text-sm text-cloud-900" />
+            <input id="tx-date" type="date" value="2027-01-01" class="sm:col-span-2 rounded-xl bg-white/85 border border-cloud-200 px-2.5 py-2.5 text-xs text-cloud-900" />
+            <div class="sm:col-span-12 flex justify-end">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-cloud-500 hover:bg-cloud-600 text-white text-sm font-semibold shadow-sm transition">
+                + Catat Transaksi
+              </button>
+            </div>
+          </form>
+
+          <div id="tx-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Sub-section: Catatan Hutang & Piutang -->
+        <div class="cloud-card lace-top p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="font-hand text-lg text-cloud-600">tercatat rapi, hati tenang 🧾</p>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cloud-900">Catatan Hutang &amp; Piutang</h3>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs font-bold">
+              <span class="px-3 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700">Hutang Aktif: <span id="debt-total-hutang">Rp 0</span></span>
+              <span class="px-3 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700">Piutang Aktif: <span id="debt-total-piutang">Rp 0</span></span>
+              <span class="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">Lunas: <span id="debt-total-paid">0</span></span>
+            </div>
+          </div>
+
+          <form id="debt-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <select id="debt-type" class="sm:col-span-2 rounded-xl bg-white/85 border border-cloud-200 px-3 py-2.5 text-xs font-bold text-cloud-800">
+              <option value="hutang">🔴 Hutang (Aku Pinjam)</option>
+              <option value="piutang">🔵 Piutang (Dipinjam)</option>
+            </select>
+            <input id="debt-name" type="text" required placeholder="Nama Orang / Pihak..." class="sm:col-span-3 rounded-xl bg-white/85 border border-cloud-200 px-3.5 py-2.5 text-sm text-cloud-900" />
+            <input id="debt-amount" type="number" min="1" required placeholder="Nominal (Rp)" class="sm:col-span-2 rounded-xl bg-white/85 border border-cloud-200 px-3 py-2.5 text-sm text-cloud-900" />
+            <input id="debt-due" type="date" value="2027-01-15" title="Tanggal Jatuh Tempo" class="sm:col-span-2 rounded-xl bg-white/85 border border-cloud-200 px-2.5 py-2.5 text-xs text-cloud-900" />
+            <input id="debt-note" type="text" placeholder="Catatan singkat..." class="sm:col-span-3 rounded-xl bg-white/85 border border-cloud-200 px-3 py-2.5 text-sm text-cloud-900" />
+            <div class="sm:col-span-12 flex justify-end">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-cloud-600 hover:bg-cloud-700 text-white text-sm font-semibold shadow-sm transition">
+                + Tambah Catatan Hutang/Piutang
+              </button>
+            </div>
+          </form>
+
+          <div id="debt-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 5: IBADAH CHECKLIST
+           ===================================================== -->
+      <section id="tab-ibadah" class="tab-panel hidden space-y-5">
+        <header class="cloud-card lace-top p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="font-hand text-xl text-cloud-600">ketenangan jiwa · 2027</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-cloud-900">Ibadah Checklist Harian</h1>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <label for="ibadah-date-picker" class="text-xs font-bold text-cloud-700">Tanggal:</label>
+            <input id="ibadah-date-picker" type="date" value="2027-01-01" class="rounded-xl bg-white/90 border border-cloud-200 px-3 py-2 text-xs font-bold text-cloud-900" />
+          </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-8 cloud-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-2xl font-bold text-cloud-900">Amalan Hari Ini</h3>
+              <span id="ibadah-progress-text" class="px-3 py-1 rounded-full bg-cloud-100 text-cloud-800 text-xs font-bold">0 / 0 (0%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-cloud-100 overflow-hidden">
+              <div id="ibadah-progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-cloud-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div id="ibadah-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+            <form id="ibadah-add-form" class="flex gap-2 pt-3 border-t border-cloud-200/70">
+              <input id="ibadah-custom-input" type="text" required placeholder="Tambah checklist ibadah kustom (mis: Sholat Rawatib)..." class="flex-1 rounded-xl bg-white/85 border border-cloud-200 px-3.5 py-2.5 text-sm text-cloud-900" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-cloud-500 hover:bg-cloud-600 text-white text-sm font-semibold shadow-sm transition">+ Tambah</button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-4 space-y-5">
+            <div class="cloud-card p-5 text-center">
+              <p class="font-hand text-xl text-cloud-600">refleksi &amp; doa hari ini 🌙</p>
+              <textarea id="ibadah-doa-note" rows="6" placeholder="Tuliskan doa khusus, tilawah sampai surat/ayat berapa, atau muhasabah hari ini..." class="mt-3 w-full rounded-xl bg-white/85 border border-cloud-200 p-3.5 text-sm text-cloud-900 text-left"></textarea>
+              <p class="text-[11px] text-cloud-500 mt-1.5">Tersimpan otomatis per tanggal</p>
+            </div>
+            <div class="cloud-card p-5 bg-gradient-to-br from-cloud-50/90 to-cream-50/90">
+              <p class="font-serif text-lg italic text-cloud-900 leading-relaxed">
+                "Amalan yang paling dicintai adalah yang istiqamah, meski sedikit."
+              </p>
+              <p class="font-hand text-base text-cloud-600 mt-2">semoga selalu diberi kelembutan hati ☁️</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 6: KARIR (KALENDER KERJA & KARIR BEBAS 2027)
+           ===================================================== -->
+      <section id="tab-karir" class="tab-panel hidden space-y-5">
+        <header class="cloud-card lace-top p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="font-hand text-xl text-cloud-600">career roadmap &amp; work log · 2027</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-cloud-900">Kalender Kerja &amp; Karir Bebas</h1>
+            <p class="text-xs text-cloud-600 mt-0.5">Klik tanggal mana saja di kalender 2027 untuk menambah, mengedit, mencentang, atau menghapus catatan kerja/karir</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/85 border border-cloud-200 text-xs font-bold text-cloud-800">
+            Total Catatan Karir: <span id="career-total-count">0</span>
+          </span>
+        </header>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <!-- Interactive 2027 Career Calendar -->
+          <div class="xl:col-span-7 cloud-card p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 id="career-cal-month-title" class="font-serif text-2xl font-bold text-cloud-900">Januari 2027</h3>
+                <p class="text-xs text-cloud-600">Tanggal bertitik / berlabel memiliki agenda karir</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="career-cal-prev" type="button" class="w-8 h-8 rounded-xl bg-white/85 hover:bg-cloud-100 border border-cloud-200 text-cloud-800 font-bold">‹</button>
+                <button id="career-cal-next" type="button" class="w-8 h-8 rounded-xl bg-white/85 hover:bg-cloud-100 border border-cloud-200 text-cloud-800 font-bold">›</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-cloud-600 uppercase mb-2">
+              <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+            </div>
+            <div id="career-cal-grid" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+
+          <!-- Selected Date Detail & Freeform Entry Form -->
+          <div class="xl:col-span-5 space-y-5">
+            <div class="cloud-card p-5 space-y-3.5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-[11px] uppercase tracking-wider font-bold text-cloud-500">Tanggal Dipilih</p>
+                  <h3 id="career-selected-label" class="font-serif text-2xl font-bold text-cloud-900">1 Januari 2027</h3>
+                </div>
+                <button id="career-cancel-edit" type="button" class="hidden text-xs font-bold text-rose-500 hover:underline">Batal Edit</button>
+              </div>
+
+              <form id="career-form" class="space-y-2.5">
+                <input type="hidden" id="career-edit-id" value="" />
+                <input id="career-title" type="text" required placeholder="Judul agenda / kerjaan..." class="w-full rounded-xl bg-white/85 border border-cloud-200 px-3.5 py-2.5 text-sm text-cloud-900" />
+
+                <!-- Category select + add custom category -->
+                <div class="flex gap-2">
+                  <select id="career-category" class="flex-1 rounded-xl bg-white/85 border border-cloud-200 px-3 py-2.5 text-xs font-bold text-cloud-800"></select>
+                  <button id="career-add-cat-toggle" type="button" class="px-3 py-2 rounded-xl bg-cloud-100 hover:bg-cloud-200 text-cloud-800 text-xs font-bold whitespace-nowrap">+ Kategori</button>
+                </div>
+                <div id="career-new-cat-row" class="hidden flex gap-2">
+                  <input id="career-new-cat-input" type="text" placeholder="Nama kategori baru..." class="flex-1 rounded-xl bg-white/90 border border-cloud-300 px-3 py-2 text-xs text-cloud-900" />
+                  <button id="career-save-cat-btn" type="button" class="px-3 py-2 rounded-xl bg-cloud-500 text-white text-xs font-bold">Simpan</button>
+                </div>
+
+                <select id="career-status" class="w-full rounded-xl bg-white/85 border border-cloud-200 px-3 py-2.5 text-xs font-bold text-cloud-800">
+                  <option value="Rencana">🗓️ Rencana</option>
+                  <option value="Proses">⚡ Sedang Proses</option>
+                  <option value="Selesai">✅ Selesai</option>
+                </select>
+
+                <textarea id="career-detail" rows="3" placeholder="Catatan detail, link meeting, hasil evaluasi, atau next step..." class="w-full rounded-xl bg-white/85 border border-cloud-200 p-3 text-sm text-cloud-900"></textarea>
+
+                <button id="career-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-cloud-500 hover:bg-cloud-600 text-white text-sm font-semibold shadow-sm transition">
+                  + Simpan ke Tanggal Ini
+                </button>
+              </form>
+            </div>
+
+            <!-- Entries for Selected Date -->
+            <div class="cloud-card p-5 space-y-3">
+              <h4 class="font-serif text-xl font-bold text-cloud-900">Agenda pada Tanggal Ini</h4>
+              <div id="career-day-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 7: SKRIPSI MANAGEMENT
+           ===================================================== -->
+      <section id="tab-skripsi" class="tab-panel hidden space-y-5">
+        <header class="cloud-card lace-top p-5 sm:p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex-1 space-y-1.5">
+              <p class="font-hand text-xl text-cloud-600">road to S.Tr / Sarjana 2027 🎓</p>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-cloud-900">Skripsi Management</h1>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                <input id="skripsi-title-input" type="text" placeholder="Judul / Topik Skripsi..." class="rounded-xl bg-white/80 border border-cloud-200 px-3 py-2 text-xs font-semibold text-cloud-900" />
+                <input id="skripsi-advisor-input" type="text" placeholder="Dosen Pembimbing & Target Sidang..." class="rounded-xl bg-white/80 border border-cloud-200 px-3 py-2 text-xs font-semibold text-cloud-900" />
+              </div>
+            </div>
+            <div class="cloud-card-soft rounded-2xl p-4 text-center min-w-[145px]">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-cloud-600">Total Progres</p>
+              <p id="skripsi-overall-pct" class="font-serif text-4xl font-bold text-cloud-800">0%</p>
+              <div class="w-full h-2 rounded-full bg-cloud-100 mt-1.5 overflow-hidden">
+                <div id="skripsi-overall-bar" class="h-full bg-gradient-to-r from-cloud-400 to-cloud-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Thesis Mood-Based Motivation -->
+        <div class="cloud-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-cloud-900">Cek Mood Ngerjain Skripsi</h3>
+            <span class="font-hand text-lg text-cloud-600">skripsi yang baik adalah yang selesai 💙</span>
+          </div>
+          <div id="skripsi-mood-buttons" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+          <div id="skripsi-motivation-box" class="hidden rounded-2xl bg-gradient-to-r from-cloud-50/95 via-cream-50/95 to-cloud-100/90 border border-cloud-300 p-4 flex items-start gap-3">
+            <span id="skripsi-mood-icon" class="text-2xl">☁️</span>
+            <div>
+              <p id="skripsi-mood-heading" class="font-serif text-xl font-bold text-cloud-900"></p>
+              <p id="skripsi-mood-message" class="text-sm text-cloud-800 mt-0.5 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Warm Thesis Story & Guidance Reminders Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Warm Reflection Card: "Cerita dong, progres skripsi kamu udah sampai mana?" -->
+          <div class="lg:col-span-6 cloud-card lace-top p-5 sm:p-6 flex flex-col justify-between space-y-3 bg-gradient-to-br from-cream-50/90 via-white/85 to-cloud-50/85">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-hand text-xl text-cloud-600">ruang curhat &amp; refleksi skripsi ☁️💙</p>
+                <span id="skripsi-story-status" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cloud-100/90 text-cloud-700">Tersimpan otomatis</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cloud-900 mt-1 leading-snug">
+                Cerita dong, progres skripsi kamu udah sampai mana?
+              </h3>
+              <p class="text-xs text-cloud-600 mt-1">
+                Tulis bebas perkembangan terbarumu, kendala yang lagi dihadapi, atau hal kecil yang bikin kamu bangga hari ini.
+              </p>
+            </div>
+            <textarea
+              id="skripsi-story-textarea"
+              rows="6"
+              placeholder="Contoh: Hari ini akhirnya selesai nyari 5 jurnal utama buat Bab 2, lumayan pusing tapi lega banget udah mulai kelihatan alurnya..."
+              class="w-full flex-1 rounded-2xl bg-white/85 border border-cloud-200 p-4 text-sm text-cloud-900 placeholder:text-cloud-400 leading-relaxed resize-y"
+            ></textarea>
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-hand text-base text-cloud-600">setiap kemajuan kecil tetap berarti ✨</span>
+              <button id="skripsi-story-save-btn" type="button" class="px-4 py-2 rounded-xl bg-cloud-500 hover:bg-cloud-600 text-white text-xs font-bold shadow-sm transition">
+                💾 Simpan Cerita
+              </button>
+            </div>
+          </div>
+
+          <!-- Guidance Reminder Card (Pengingat Bimbingan) -->
+          <div class="lg:col-span-6 cloud-card lace-top p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="font-hand text-xl text-cloud-600">jangan sampai kelewat jadwal 🗓️</p>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cloud-900 leading-snug">Pengingat Bimbingan</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-cloud-100 text-cloud-800 text-xs font-bold">
+                Jadwal: <span id="guidance-count-badge">0</span>
+              </span>
+            </div>
+
+            <form id="guidance-form" class="space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="guidance-date" class="block text-[11px] font-bold text-cloud-700 mb-1">Tanggal Bimbingan</label>
+                  <input id="guidance-date" type="date" required value="2027-02-10" class="w-full rounded-xl bg-white/85 border border-cloud-200 px-3 py-2 text-xs font-semibold text-cloud-900" />
+                </div>
+                <div>
+                  <label for="guidance-time" class="block text-[11px] font-bold text-cloud-700 mb-1">Jam Bimbingan</label>
+                  <input id="guidance-time" type="time" required value="10:00" class="w-full rounded-xl bg-white/85 border border-cloud-200 px-3 py-2 text-xs font-semibold text-cloud-900" />
+                </div>
+              </div>
+              <div>
+                <label for="guidance-topic" class="block text-[11px] font-bold text-cloud-700 mb-1">Dosen Pembimbing / Topik yang Mau Dibahas</label>
+                <input id="guidance-topic" type="text" required placeholder="mis: Bu Dr. Rina — Review Bab 1 & Rumusan Masalah" class="w-full rounded-xl bg-white/85 border border-cloud-200 px-3.5 py-2.5 text-sm text-cloud-900" />
+              </div>
+              <div>
+                <label for="guidance-note" class="block text-[11px] font-bold text-cloud-700 mb-1">Catatan Revisi Singkat (Opsional)</label>
+                <input id="guidance-note" type="text" placeholder="mis: Bawa print draft terbaru + daftar pertanyaan instrumen" class="w-full rounded-xl bg-white/85 border border-cloud-200 px-3.5 py-2 text-xs text-cloud-900" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-cloud-500 hover:bg-cloud-600 text-white text-xs font-bold shadow-sm transition">
+                + Simpan Jadwal Bimbingan
+              </button>
+            </form>
+
+            <div class="pt-2 border-t border-cloud-200/70">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-cloud-600 mb-2.5">Daftar Jadwal Bimbingan Mendatang</h4>
+              <div id="guidance-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Thesis Chapter / Milestone -->
+        <div class="cloud-card p-5 space-y-4">
+          <h3 class="font-serif text-2xl font-bold text-cloud-900">Daftar Bab &amp; Tugas Skripsi</h3>
+          <form id="skripsi-add-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input id="skripsi-chap-name" type="text" required placeholder="Nama Bab / Tugas (mis: Bab 3 Metodologi)..." class="sm:col-span-5 rounded-xl bg-white/85 border border-cloud-200 px-3.5 py-2.5 text-sm text-cloud-900" />
+            <input id="skripsi-chap-target" type="date" value="2027-03-01" class="sm:col-span-3 rounded-xl bg-white/85 border border-cloud-200 px-3 py-2.5 text-xs text-cloud-900" />
+            <select id="skripsi-chap-status" class="sm:col-span-2 rounded-xl bg-white/85 border border-cloud-200 px-3 py-2.5 text-xs font-bold text-cloud-800">
+              <option value="Belum Mulai">Belum Mulai</option>
+              <option value="Drafting">Drafting</option>
+              <option value="Revisi">Revisi</option>
+              <option value="ACC">ACC ✅</option>
+            </select>
+            <button type="submit" class="sm:col-span-2 rounded-xl bg-cloud-500 hover:bg-cloud-600 text-white text-sm font-semibold py-2.5 px-4 shadow-sm transition">+ Tambah</button>
+          </form>
+
+          <div id="skripsi-chapters-list" class="space-y-3"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MODALS (Corkboard Note, Corkboard Polaroid Photo, Password)
+       ========================================================= -->
+  <!-- Add Corkboard Sticky Note Modal -->
+  <div id="note-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-cloud-900/30 backdrop-blur-sm">
+    <div class="cloud-card lace-top w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl font-bold text-cloud-900">Pin Catatan Baru 📌</h3>
+        <button type="button" data-close-modal="note-modal" class="text-cloud-500 hover:text-cloud-800 text-xl font-bold">×</button>
+      </div>
+      <form id="cork-note-form" class="space-y-3">
+        <textarea id="cork-note-text" rows="4" required placeholder="Tulis catatan lucu, quote, atau pengingat 2027..." class="w-full rounded-xl bg-white/90 border border-cloud-200 p-3.5 text-sm text-cloud-900"></textarea>
+        <div>
+          <p class="text-xs font-bold text-cloud-700 mb-1.5">Pilih Warna Kertas:</p>
+          <div class="flex gap-2.5" id="note-color-picker">
+            <label class="clickable"><input type="radio" name="noteColor" value="blue" checked class="sr-only peer"/><span class="block w-8 h-8 rounded-full bg-[#dceeff] border-2 border-white peer-checked:ring-2 peer-checked:ring-cloud-600 shadow-sm"></span></label>
+            <label class="clickable"><input type="radio" name="noteColor" value="cream" class="sr-only peer"/><span class="block w-8 h-8 rounded-full bg-[#fff6d6] border-2 border-white peer-checked:ring-2 peer-checked:ring-cloud-600 shadow-sm"></span></label>
+            <label class="clickable"><input type="radio" name="noteColor" value="pink" class="sr-only peer"/><span class="block w-8 h-8 rounded-full bg-[#ffe4ec] border-2 border-white peer-checked:ring-2 peer-checked:ring-cloud-600 shadow-sm"></span></label>
+            <label class="clickable"><input type="radio" name="noteColor" value="mint" class="sr-only peer"/><span class="block w-8 h-8 rounded-full bg-[#def7ec] border-2 border-white peer-checked:ring-2 peer-checked:ring-cloud-600 shadow-sm"></span></label>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="note-modal" class="px-4 py-2 rounded-xl bg-white border border-cloud-200 text-xs font-bold text-cloud-700">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-cloud-500 hover:bg-cloud-600 text-white text-xs font-bold">Pin ke Papan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Corkboard Polaroid Photo Modal -->
+  <div id="photo-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-cloud-900/30 backdrop-blur-sm">
+    <div class="cloud-card lace-top w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl font-bold text-cloud-900">Tambah Foto Polaroid 📷</h3>
+        <button type="button" data-close-modal="photo-modal" class="text-cloud-500 hover:text-cloud-800 text-xl font-bold">×</button>
+      </div>
+      <form id="cork-photo-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-cloud-700 mb-1">Pilih Foto dari Perangkat:</label>
+          <input id="cork-photo-file" type="file" accept="image/*" required class="w-full text-xs text-cloud-800 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:bg-cloud-100 file:text-cloud-800 file:font-bold" />
+        </div>
+        <div>
+          <label for="cork-photo-caption" class="block text-xs font-bold text-cloud-700 mb-1">Caption Polaroid:</label>
+          <input id="cork-photo-caption" type="text" placeholder="mis: Sore cerah di 2027 ☁️" class="w-full rounded-xl bg-white/90 border border-cloud-200 px-3.5 py-2.5 text-sm text-cloud-900" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="photo-modal" class="px-4 py-2 rounded-xl bg-white border border-cloud-200 text-xs font-bold text-cloud-700">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-cloud-500 hover:bg-cloud-600 text-white text-xs font-bold">Pin Polaroid</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div id="pw-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-cloud-900/30 backdrop-blur-sm">
+    <div class="cloud-card lace-top w-full max-w-sm p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl font-bold text-cloud-900">Ubah Kata Sandi 🔑</h3>
+        <button type="button" data-close-modal="pw-modal" class="text-cloud-500 hover:text-cloud-800 text-xl font-bold">×</button>
+      </div>
+      <form id="change-pw-form" class="space-y-3">
+        <input id="new-pw-input" type="password" required minlength="2" placeholder="Kata sandi baru..." class="w-full rounded-xl bg-white/90 border border-cloud-200 px-3.5 py-2.5 text-sm text-cloud-900" />
+        <input id="confirm-pw-input" type="password" required minlength="2" placeholder="Ulangi kata sandi baru..." class="w-full rounded-xl bg-white/90 border border-cloud-200 px-3.5 py-2.5 text-sm text-cloud-900" />
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="pw-modal" class="px-4 py-2 rounded-xl bg-white border border-cloud-200 text-xs font-bold text-cloud-700">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-cloud-500 hover:bg-cloud-600 text-white text-xs font-bold">Simpan Sandi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FLOATING CAT MASCOT COMPANION (BOTTOM-RIGHT)
+       ========================================================= -->
+  <div id="cat-companion-root" class="hidden">
+    <!-- Speech Bubble -->
+    <div id="cat-speech-bubble" role="status" aria-live="polite">
+      <span id="cat-speech-text">Meow! Semangat ya buat 2027-nya ☁️💙</span>
+    </div>
+
+    <!-- Full Sitting Kitty Widget -->
+    <div id="cat-pet-stage" class="group">
+      <!-- Subtle Hide Button -->
+      <button
+        id="cat-hide-btn"
+        type="button"
+        title="Sembunyikan kucing sementara"
+        class="opacity-70 group-hover:opacity-100 transition-opacity absolute -top-1 -left-1 z-10 w-6 h-6 rounded-full bg-white/90 hover:bg-cloud-100 border border-cloud-200 text-cloud-700 text-xs font-bold shadow-sm flex items-center justify-center outline-none focus:outline-none"
+      >
+        −
+      </button>
+
+      <!-- Clickable Interactive Sitting Cat Inline SVG -->
+      <button
+        id="cat-pet-btn"
+        type="button"
+        aria-label="Maskot kucing interaktif PlannerOS 2027"
+        title="Klik aku untuk sapaan hangat~ 🐾"
+        class="clickable outline-none focus:outline-none"
+      >
+        <svg id="cat-pet-svg" data-mood="normal" width="106" height="108" viewBox="0 0 116 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft ground shadow -->
+          <ellipse cx="56" cy="105" rx="34" ry="6.5" fill="#4f82bd" fill-opacity="0.16"/>
+
+          <!-- Curled Fluffy Tail (Animated) -->
+          <g id="cat-tail">
+            <path d="M80 88 C99 88, 108 73, 102 60 C98 52, 88 55, 91 63 C93 69, 89 77, 79 79" fill="#fffdf9" stroke="#7ca9d9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M98 56 C103 58, 105 64, 101 69" stroke="#b9d8f8" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+          </g>
+
+          <!-- Sitting Plump Body -->
+          <path d="M31 74 C29 94, 38 103, 55 103 C72 103, 82 94, 80 74 C78 60, 69 56, 55 56 C41 56, 33 60, 31 74 Z" fill="#fffdf9" stroke="#7ca9d9" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- Soft Cloud-Cream Belly Patch -->
+          <ellipse cx="55" cy="84" rx="15" ry="13" fill="#eff7ff"/>
+
+          <!-- Little Front Paws -->
+          <ellipse cx="44" cy="100" rx="8.5" ry="5.5" fill="#fffdf9" stroke="#7ca9d9" stroke-width="2.2"/>
+          <ellipse cx="66" cy="100" rx="8.5" ry="5.5" fill="#fffdf9" stroke="#7ca9d9" stroke-width="2.2"/>
+          <line x1="42" y1="99" x2="42" y2="103" stroke="#9ec4ea" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="46" y1="99" x2="46" y2="103" stroke="#9ec4ea" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="64" y1="99" x2="64" y2="103" stroke="#9ec4ea" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="68" y1="99" x2="68" y2="103" stroke="#9ec4ea" stroke-width="1.4" stroke-linecap="round"/>
+
+          <!-- Pastel Blue Ribbon Collar & Bell -->
+          <path d="M37 64 Q55 72 73 64" stroke="#7cb6f2" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M55 68 L47 63 Q45 68 48 73 Z M55 68 L63 63 Q65 68 62 73 Z" fill="#9bc9f7" stroke="#5e9be0" stroke-width="1.3" stroke-linejoin="round"/>
+          <circle cx="55" cy="70.5" r="3.6" fill="#eef6ff" stroke="#5e9be0" stroke-width="1.5"/>
+          <circle cx="55" cy="71.2" r="1" fill="#5e9be0"/>
+
+          <!-- Head Group (Tilts gently in Cheer mode) -->
+          <g id="cat-head-group">
+            <!-- Left & Right Ears -->
+            <path d="M29 41 L24 19 C23.5 16.5, 26.5 15.5, 28.5 17 L44 28 Z" fill="#fffdf9" stroke="#7ca9d9" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M31 35 L28 22 L39 29 Z" fill="#cfe6fc"/>
+            <path d="M81 41 L86 19 C86.5 16.5, 83.5 15.5, 81.5 17 L66 28 Z" fill="#fffdf9" stroke="#7ca9d9" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M79 35 L82 22 L71 29 Z" fill="#cfe6fc"/>
+
+            <!-- Round Chubby Cat Head -->
+            <ellipse cx="55" cy="45" rx="28" ry="23" fill="#fffdf9" stroke="#7ca9d9" stroke-width="2.4"/>
+
+            <!-- Subtle Blue-Mist Forehead Stripes -->
+            <path d="M55 24 L55 30 M49 25 L50.5 30 M61 25 L59.5 30" stroke="#a6cdf5" stroke-width="2.2" stroke-linecap="round"/>
+
+            <!-- Rosy Cheeks -->
+            <ellipse cx="36" cy="51" rx="5.2" ry="3" fill="#f7b9ca" fill-opacity="0.65"/>
+            <ellipse cx="74" cy="51" rx="5.2" ry="3" fill="#f7b9ca" fill-opacity="0.65"/>
+
+            <!-- Whiskers -->
+            <g stroke="#8fb7e0" stroke-width="1.5" stroke-linecap="round">
+              <line x1="20" y1="44" x2="30" y2="46"/>
+              <line x1="19" y1="50" x2="30" y2="50"/>
+              <line x1="80" y1="46" x2="90" y2="44"/>
+              <line x1="80" y1="50" x2="91" y2="50"/>
+            </g>
+
+            <!-- Cute Little Pink/Slate Nose -->
+            <polygon points="52.5,48.5 57.5,48.5 55,51.2" fill="#e99ab0"/>
+
+            <!-- EXPRESSION 1: NORMAL (Blinking Glossy Eyes) -->
+            <g class="cat-expr cat-expr-normal">
+              <g id="cat-eyes-blink">
+                <circle cx="43" cy="44" r="3.8" fill="#233a57"/>
+                <circle cx="41.7" cy="42.7" r="1.35" fill="#ffffff"/>
+                <circle cx="67" cy="44" r="3.8" fill="#233a57"/>
+                <circle cx="65.7" cy="42.7" r="1.35" fill="#ffffff"/>
+              </g>
+              <path d="M49 53 Q52 56.5 55 53 Q58 56.5 61 53" fill="none" stroke="#3c5e85" stroke-width="1.8" stroke-linecap="round"/>
+            </g>
+
+            <!-- EXPRESSION 2: HAPPY / SEMANGAT (Curved Happy Eyes + Floating Heart) -->
+            <g class="cat-expr cat-expr-happy">
+              <path d="M38 45 Q43 38.5 48 45" fill="none" stroke="#233a57" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M62 45 Q67 38.5 72 45" fill="none" stroke="#233a57" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M48.5 52.5 Q52 57.5 55 53 Q58 57.5 61.5 52.5" fill="none" stroke="#3c5e85" stroke-width="1.9" stroke-linecap="round"/>
+              <g class="cat-float-heart">
+                <path d="M90 22 C90 19, 85.5 18, 84.5 21 C83.5 18, 79 19, 79 22 C79 25.5, 84.5 29, 84.5 29 C84.5 29, 90 25.5, 90 22 Z" fill="#82bdf5"/>
+                <path d="M22 28 C22 26, 19 25.5, 18.2 27.5 C17.4 25.5, 14.4 26, 14.4 28 C14.4 30.5, 18.2 33, 18.2 33 C18.2 33, 22 30.5, 22 28 Z" fill="#f7a8be"/>
+              </g>
+            </g>
+
+            <!-- EXPRESSION 3: SLEEPY / TENANG (Closed Eyes + Soft Zzz) -->
+            <g class="cat-expr cat-expr-sleepy">
+              <path d="M38 44.5 Q43 48.5 48 44.5" fill="none" stroke="#3b5b80" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M62 44.5 Q67 48.5 72 44.5" fill="none" stroke="#3b5b80" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M51 54 Q55 56 59 54" fill="none" stroke="#4d7199" stroke-width="1.6" stroke-linecap="round"/>
+              <text x="84" y="27" font-family="Caveat, cursive" font-size="15" font-weight="700" fill="#5e9ee8" class="cat-float-zzz-1">z</text>
+              <text x="93" y="18" font-family="Caveat, cursive" font-size="19" font-weight="700" fill="#7ab6f2" class="cat-float-zzz-2">Z</text>
+            </g>
+
+            <!-- EXPRESSION 4: SURPRISED / ANTUSIAS ON HOVER (Big Round Sparkly Eyes) -->
+            <g class="cat-expr cat-expr-surprised">
+              <circle cx="43" cy="43.5" r="5.1" fill="#1e3552"/>
+              <circle cx="41.2" cy="41.6" r="1.9" fill="#ffffff"/>
+              <circle cx="45" cy="45.6" r="0.9" fill="#b4d8fc"/>
+              <circle cx="67" cy="43.5" r="5.1" fill="#1e3552"/>
+              <circle cx="65.2" cy="41.6" r="1.9" fill="#ffffff"/>
+              <circle cx="69" cy="45.6" r="0.9" fill="#b4d8fc"/>
+              <circle cx="55" cy="54.2" r="2.2" fill="#f3a8bc" stroke="#3c5e85" stroke-width="1.4"/>
+              <path d="M90 19 l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6 z" fill="#7cb6f2"/>
+            </g>
+
+            <!-- EXPRESSION 5: CHEER / MENYEMANGATI (Warm Caring Eyes + Tilted Head) -->
+            <g class="cat-expr cat-expr-cheer">
+              <circle cx="43" cy="44" r="4.2" fill="#233a57"/>
+              <circle cx="41.5" cy="42.4" r="1.6" fill="#ffffff"/>
+              <circle cx="44.5" cy="45.5" r="0.8" fill="#cde6ff"/>
+              <circle cx="67" cy="44" r="4.2" fill="#233a57"/>
+              <circle cx="65.5" cy="42.4" r="1.6" fill="#ffffff"/>
+              <circle cx="68.5" cy="45.5" r="0.8" fill="#cde6ff"/>
+              <path d="M49 53 Q52 57 55 53.2 Q58 57 61 53" fill="none" stroke="#3c5e85" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M88 26 C88 23.5, 84.5 22.8, 83.6 25.2 C82.7 22.8, 79.2 23.5, 79.2 26 C79.2 28.8, 83.6 31.6, 83.6 31.6 C83.6 31.6, 88 28.8, 88 26 Z" fill="#82bdf5" class="cat-float-heart"/>
+            </g>
+          </g>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Compact Restore Pill when Cat is Hidden -->
+    <button
+      id="cat-show-btn"
+      type="button"
+      title="Munculkan kembali maskot kucing"
+      class="hidden pointer-events-auto clickable px-3 py-1.5 rounded-full bg-white/90 hover:bg-cloud-100 border border-cloud-200 shadow-md text-xs font-bold text-cloud-800 flex items-center gap-1.5 transition outline-none focus:outline-none"
+    >
+      <span>🐾</span><span>Kucing</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION CONTAINER (Bottom-Left so it never collides with Cat)
+       ========================================================= -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-[60] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT (ALL KEYS PREFIXED WITH planner2_)
+       ========================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      // ---------------------------------------------------------
+      // STORAGE HELPER (STRICT planner2_ PREFIX — SAFE FROM V1)
+      // ---------------------------------------------------------
+      const PREFIX = 'planner2_';
+      const Storage = {
+        get(key, fallback) {
+          try {
+            const raw = localStorage.getItem(PREFIX + key);
+            return raw === null ? fallback : JSON.parse(raw);
+          } catch {
+            return fallback;
+          }
+        },
+        set(key, val) {
+          try {
+            localStorage.setItem(PREFIX + key, JSON.stringify(val));
+            return true;
+          } catch (err) {
+            showToast('Penyimpanan penuh! Coba hapus foto/stiker besar.', 'warn');
+            return false;
+          }
+        }
+      };
+
+      // ---------------------------------------------------------
+      // UTILITIES
+      // ---------------------------------------------------------
+      const MONTHS_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+      const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+      function formatRp(num) {
+        const n = Number(num) || 0;
+        return 'Rp ' + Math.round(n).toLocaleString('id-ID');
+      }
+
+      function formatDateID(iso) {
+        if (!iso) return '-';
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        if (isNaN(dt.getTime())) return iso;
+        return `${DAYS_ID[dt.getDay()]}, ${d} ${MONTHS_ID[m - 1]} ${y}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Compress uploaded image safely for localStorage
+      function compressImageFile(file, maxSize = 680, quality = 0.8, preserveAlpha = false) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = reject;
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = reject;
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > maxSize || height > maxSize) {
+                const ratio = Math.min(maxSize / width, maxSize / height);
+                width = Math.round(width * ratio);
+                height = Math.round(height * ratio);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              if (!preserveAlpha) {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, width, height);
+              }
+              ctx.drawImage(img, 0, 0, width, height);
+              const mime = preserveAlpha ? 'image/png' : 'image/jpeg';
+              resolve(canvas.toDataURL(mime, quality));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // ---------------------------------------------------------
+      // SWEET TOAST NOTIFICATIONS
+      // ---------------------------------------------------------
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const iconMap = { success: '☁️', info: '✨', delete: '🫧', warn: '🌧️' };
+        const borderMap = {
+          success: 'border-cloud-300',
+          info: 'border-sky-300',
+          delete: 'border-rose-200',
+          warn: 'border-amber-300'
+        };
+        el.className = `toast-enter pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white/95 backdrop-blur-md border ${borderMap[type] || 'border-cloud-300'} shadow-lg shadow-cloud-400/20 text-xs font-bold text-cloud-900`;
+        el.innerHTML = `<span class="text-base">${iconMap[type] || '☁️'}</span><span class="flex-1 leading-snug">${escapeHtml(message)}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.transition = 'all 0.35s ease';
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(10px) scale(0.95)';
+          setTimeout(() => el.remove(), 360);
+        }, 2800);
+      }
+
+      // ---------------------------------------------------------
+      // 1. LOCK SCREEN LOGIC (NO AUDIO)
+      // ---------------------------------------------------------
+      const lockScreen = document.getElementById('lock-screen');
+      const lockCard = document.getElementById('lock-card');
+      const lockForm = document.getElementById('lock-form');
+      const lockInput = document.getElementById('lock-password-input');
+      const lockError = document.getElementById('lock-error');
+      const appShell = document.getElementById('app-shell');
+      const keychainWrapper = document.getElementById('keychain-wrapper');
+
+      function getSavedPassword() {
+        return Storage.get('password', '2027');
+      }
+
+      function updateLockHint() {
+        const hint = document.getElementById('lock-hint-text');
+        if (getSavedPassword() !== '2027') {
+          hint.innerHTML = 'Masukkan kata sandi pribadimu untuk membuka PlannerOS 2027 ☁️';
+        }
+      }
+      updateLockHint();
+
+      document.getElementById('toggle-lock-pw').addEventListener('click', () => {
+        lockInput.type = lockInput.type === 'password' ? 'text' : 'password';
+      });
+
+      function unlockApp() {
+        lockScreen.style.opacity = '0';
+        lockScreen.style.transform = 'scale(1.03)';
+        setTimeout(() => {
+          lockScreen.classList.add('hidden');
+          appShell.classList.remove('hidden');
+          keychainWrapper.classList.remove('hidden');
+          document.getElementById('cat-companion-root').classList.remove('hidden');
+          triggerKeychainSwing();
+          if (typeof petReact === 'function') petReact('happy', 'Meow! Selamat datang kembali di 2027 ☁️💙', 4200);
+          showToast('Selamat datang kembali di PlannerOS 2027! ☁️');
+        }, 320);
+      }
+
+      function lockApp() {
+        lockInput.value = '';
+        lockError.classList.add('hidden');
+        appShell.classList.add('hidden');
+        keychainWrapper.classList.add('hidden');
+        document.getElementById('cat-companion-root').classList.add('hidden');
+        lockScreen.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          lockScreen.style.opacity = '1';
+          lockScreen.style.transform = 'scale(1)';
+          lockInput.focus();
+        });
+        showToast('Planner berhasil dikunci 🔒', 'info');
+      }
+
+      lockForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (lockInput.value === getSavedPassword()) {
+          lockError.classList.add('hidden');
+          unlockApp();
+        } else {
+          lockError.classList.remove('hidden');
+          lockCard.classList.remove('animate-shake');
+          void lockCard.offsetWidth;
+          lockCard.classList.add('animate-shake');
+        }
+      });
+
+      document.getElementById('lock-now-btn').addEventListener('click', lockApp);
+      document.getElementById('lock-now-btn-m').addEventListener('click', lockApp);
+
+      // Change Password Modal
+      function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+      function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      document.getElementById('open-pw-modal-btn').addEventListener('click', () => openModal('pw-modal'));
+      document.getElementById('open-pw-modal-btn-m').addEventListener('click', () => openModal('pw-modal'));
+
+      document.getElementById('change-pw-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const p1 = document.getElementById('new-pw-input').value.trim();
+        const p2 = document.getElementById('confirm-pw-input').value.trim();
+        if (!p1 || p1 !== p2) {
+          showToast('Konfirmasi kata sandi tidak sama!', 'warn');
+          return;
+        }
+        Storage.set('password', p1);
+        updateLockHint();
+        document.getElementById('new-pw-input').value = '';
+        document.getElementById('confirm-pw-input').value = '';
+        closeModal('pw-modal');
+        showToast('Kata sandi baru berhasil disimpan 🔑');
+      });
+
+      // ---------------------------------------------------------
+      // 2. NAVIGATION TABS
+      // ---------------------------------------------------------
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      function switchTab(tabId) {
+        navBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+        tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tabId));
+        Storage.set('active_tab', tabId);
+      }
+
+      navBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      switchTab(Storage.get('active_tab', 'beranda'));
+
+      // ---------------------------------------------------------
+      // 3. INTERACTIVE LAYERED KEYCHAIN (TOP-RIGHT)
+      // ---------------------------------------------------------
+      const DEFAULT_KEYCHAIN_PHOTO = {
+        id: 'default-photo',
+        src: './Keychain/9213a9c5-d678-4c70-b3ed-57ef9d7ea89f.JPG',
+        caption: '2027 vibes ☁️',
+        isDefault: true
+      };
+
+      let keychainPhotos = Storage.get('keychain_photos', [DEFAULT_KEYCHAIN_PHOTO]);
+      if (!Array.isArray(keychainPhotos) || keychainPhotos.length === 0) {
+        keychainPhotos = [DEFAULT_KEYCHAIN_PHOTO];
+      }
+      let keychainIdx = Math.min(Storage.get('keychain_idx', 0), keychainPhotos.length - 1);
+
+      const keychainCluster = document.getElementById('keychain-cluster');
+      const keychainPhotoImg = document.getElementById('keychain-photo-img');
+      const keychainCaption = document.getElementById('keychain-caption');
+      const keychainCounter = document.getElementById('keychain-counter');
+      const keychainDelBtn = document.getElementById('keychain-del-btn');
+      const keychainPolaroidBtn = document.getElementById('keychain-polaroid-btn');
+
+      function renderKeychain() {
+        const cur = keychainPhotos[keychainIdx] || DEFAULT_KEYCHAIN_PHOTO;
+        keychainPhotoImg.dataset.tried = '';
+        keychainPhotoImg.src = cur.src;
+        keychainCaption.textContent = cur.caption || '2027 vibes ☁️';
+        keychainCounter.textContent = `${keychainIdx + 1}/${keychainPhotos.length}`;
+        keychainDelBtn.classList.toggle('hidden', !!cur.isDefault || keychainPhotos.length <= 1);
+      }
+
+      function triggerKeychainSwing() {
+        keychainCluster.classList.remove('swinging');
+        void keychainCluster.offsetWidth;
+        keychainCluster.classList.add('swinging');
+      }
+
+      function cycleKeychainPhoto() {
+        keychainIdx = (keychainIdx + 1) % keychainPhotos.length;
+        Storage.set('keychain_idx', keychainIdx);
+        renderKeychain();
+        triggerKeychainSwing();
+      }
+
+      // Interactive horizontal drag-to-swing physics around top-center ring!
+      let kcDragging = false;
+      let kcStartX = 0;
+      let kcMoved = false;
+
+      keychainPolaroidBtn.addEventListener('pointerdown', (e) => {
+        kcDragging = true;
+        kcMoved = false;
+        kcStartX = e.clientX;
+        keychainCluster.classList.remove('swinging');
+        keychainCluster.style.transition = 'none';
+        keychainPolaroidBtn.setPointerCapture(e.pointerId);
+      });
+
+      keychainPolaroidBtn.addEventListener('pointermove', (e) => {
+        if (!kcDragging) return;
+        const dx = e.clientX - kcStartX;
+        if (Math.abs(dx) > 5) kcMoved = true;
+        const angle = Math.max(-24, Math.min(24, -dx * 0.25));
+        keychainCluster.style.transform = `rotate(${angle}deg)`;
+      });
+
+      keychainPolaroidBtn.addEventListener('pointerup', () => {
+        if (!kcDragging) return;
+        kcDragging = false;
+        keychainCluster.style.transition = 'transform 0.65s cubic-bezier(0.22, 1.4, 0.36, 1)';
+        keychainCluster.style.transform = 'rotate(0deg)';
+        if (!kcMoved) {
+          cycleKeychainPhoto();
+        } else {
+          setTimeout(() => triggerKeychainSwing(), 40);
+        }
+      });
+
+      document.getElementById('keychain-cycle-btn').addEventListener('click', cycleKeychainPhoto);
+
+      document.getElementById('keychain-upload-input').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageFile(file, 420, 0.8, false);
+          const customCaption = prompt('Tulis caption singkat untuk foto keychain (opsional):', 'sweet 2027 💙') || 'sweet 2027 💙';
+          keychainPhotos.push({ id: uid(), src: dataUrl, caption: customCaption, isDefault: false });
+          keychainIdx = keychainPhotos.length - 1;
+          if (Storage.set('keychain_photos', keychainPhotos)) {
+            Storage.set('keychain_idx', keychainIdx);
+            renderKeychain();
+            triggerKeychainSwing();
+            showToast('Foto baru ditambahkan ke keychain! 📷');
+          }
+        } catch {
+          showToast('Gagal membaca file gambar.', 'warn');
+        }
+        e.target.value = '';
+      });
+
+      keychainDelBtn.addEventListener('click', () => {
+        const cur = keychainPhotos[keychainIdx];
+        if (!cur || cur.isDefault) return;
+        keychainPhotos.splice(keychainIdx, 1);
+        keychainIdx = Math.max(0, keychainIdx - 1);
+        Storage.set('keychain_photos', keychainPhotos);
+        Storage.set('keychain_idx', keychainIdx);
+        renderKeychain();
+        triggerKeychainSwing();
+        showToast('Foto keychain dihapus', 'delete');
+      });
+
+      renderKeychain();
+
+      // ---------------------------------------------------------
+      // 4. BERANDA / DAILY PLANNER (2027 CALENDAR, MOOD, TASKS, DUAL NOTES)
+      // ---------------------------------------------------------
+      let dailyMonth = Storage.get('daily_month', 0); // 0..11 in 2027
+      let dailySelectedDate = Storage.get('daily_selected_date', '2027-01-01');
+      let dailyTasksMap = Storage.get('daily_tasks', {
+        '2027-01-01': [
+          { id: 't1', text: 'Susun niat & resolusi lembut tahun 2027', priority: 'prioritas', done: false },
+          { id: 't2', text: 'Baca 5 halaman buku favorit sambil minum teh', priority: 'santuy', done: false }
+        ]
+      });
+      let dailyMoodsMap = Storage.get('daily_moods', {});
+      let dualNotesMap = Storage.get('dual_notes', {});
+
+      const DAILY_MOODS = [
+        { key: 'cerah', emoji: '🌤️', label: 'Cerah' },
+        { key: 'tenang', emoji: '☁️', label: 'Tenang' },
+        { key: 'produktif', emoji: '✨', label: 'Produktif' },
+        { key: 'lelah', emoji: '🌧️', label: 'Lelah' },
+        { key: 'sedih', emoji: '💧', label: 'Sedih' }
+      ];
+
+      function buildCalendarDays(year, month) {
+        const firstDay = new Date(year, month, 1).getDay();
+        const totalDays = new Date(year, month + 1, 0).getDate();
+        return { firstDay, totalDays };
+      }
+
+      function toIso2027(month, day) {
+        return `2027-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      }
+
+      function renderDailyCalendar() {
+        document.getElementById('daily-cal-month-title').textContent = `${MONTHS_ID[dailyMonth]} 2027`;
+        const grid = document.getElementById('daily-cal-grid');
+        grid.innerHTML = '';
+        const { firstDay, totalDays } = buildCalendarDays(2027, dailyMonth);
+
+        for (let i = 0; i < firstDay; i++) {
+          grid.innerHTML += '<div></div>';
+        }
+        for (let d = 1; d <= totalDays; d++) {
+          const iso = toIso2027(dailyMonth, d);
+          const isSelected = iso === dailySelectedDate;
+          const tasks = dailyTasksMap[iso] || [];
+          const moodEntry = dailyMoodsMap[iso];
+          const moodObj = moodEntry ? DAILY_MOODS.find(m => m.key === moodEntry.mood) : null;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `relative flex flex-col items-center justify-center py-2 rounded-xl border text-xs font-bold transition-all ${
+            isSelected
+              ? 'bg-gradient-to-br from-cloud-500 to-cloud-600 text-white border-cloud-600 shadow-md scale-[1.03]'
+              : 'bg-white/75 hover:bg-cloud-100/90 text-cloud-900 border-white'
+          }`;
+          btn.innerHTML = `
+            <span>${d}</span>
+            <span class="h-3 flex items-center gap-0.5 text-[10px] leading-none mt-0.5">
+              ${moodObj ? `<span>${moodObj.emoji}</span>` : ''}
+              ${tasks.length ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-cloud-500'}"></span>` : ''}
+            </span>
+          `;
+          btn.addEventListener('click', () => {
+            dailySelectedDate = iso;
+            Storage.set('daily_selected_date', iso);
+            renderDailyAll();
+          });
+          grid.appendChild(btn);
+        }
+      }
+
+      function renderDailyMood() {
+        const container = document.getElementById('daily-mood-buttons');
+        const entry = dailyMoodsMap[dailySelectedDate] || { mood: '', note: '' };
+        container.innerHTML = '';
+        DAILY_MOODS.forEach(m => {
+          const active = entry.mood === m.key;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl border transition-all ${
+            active
+              ? 'bg-cloud-100 border-cloud-400 shadow-sm scale-[1.04] text-cloud-900'
+              : 'bg-white/75 hover:bg-white border-white text-cloud-700'
+          }`;
+          btn.innerHTML = `<span class="text-xl">${m.emoji}</span><span class="text-[11px] font-bold mt-1">${m.label}</span>`;
+          btn.addEventListener('click', () => {
+            dailyMoodsMap[dailySelectedDate] = { ...entry, mood: m.key };
+            Storage.set('daily_moods', dailyMoodsMap);
+            renderDailyMood();
+            renderDailyCalendar();
+            showToast(`Mood "${m.label}" tersimpan ${m.emoji}`);
+            if (['cerah', 'tenang', 'produktif'].includes(m.key)) {
+              petReact('happy', `Meow! Ikut senang liat mood ${m.label} kamu hari ini ✨`, 4500);
+            } else {
+              petReact('cheer', 'Peluk lembut buat kamu~ Istirahat sebentar boleh banget kok ☁️💙', 6000);
+            }
+          });
+          container.appendChild(btn);
+        });
+
+        const moodObj = DAILY_MOODS.find(m => m.key === entry.mood);
+        document.getElementById('daily-stat-mood').textContent = moodObj ? `${moodObj.emoji} ${moodObj.label}` : 'Belum dipilih';
+        document.getElementById('daily-mood-note').value = entry.note || '';
+      }
+
+      let moodNoteTimer;
+      document.getElementById('daily-mood-note').addEventListener('input', (e) => {
+        const cur = dailyMoodsMap[dailySelectedDate] || { mood: '', note: '' };
+        dailyMoodsMap[dailySelectedDate] = { ...cur, note: e.target.value };
+        clearTimeout(moodNoteTimer);
+        moodNoteTimer = setTimeout(() => Storage.set('daily_moods', dailyMoodsMap), 350);
+      });
+
+      function renderDailyTasks() {
+        const tasks = dailyTasksMap[dailySelectedDate] || [];
+        const list = document.getElementById('daily-task-list');
+        const doneCount = tasks.filter(t => t.done).length;
+        const pct = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
+
+        document.getElementById('daily-stat-done').textContent = `${doneCount}/${tasks.length}`;
+        document.getElementById('daily-task-pct').textContent = `${pct}%`;
+        document.getElementById('daily-task-bar').style.width = `${pct}%`;
+
+        if (!tasks.length) {
+          list.innerHTML = `<li class="text-center py-6 text-xs text-cloud-500 font-medium bg-white/50 rounded-xl border border-dashed border-cloud-200">Belum ada tugas untuk tanggal ini. Yuk tambah satu hal kecil ☁️</li>`;
+          return;
+        }
+
+        const badgeStyles = {
+          santuy: 'bg-sky-50 text-sky-700 border-sky-200',
+          penting: 'bg-amber-50 text-amber-700 border-amber-200',
+          prioritas: 'bg-cloud-100 text-cloud-800 border-cloud-300'
+        };
+
+        list.innerHTML = '';
+        tasks.forEach(task => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center gap-3 p-3 rounded-xl bg-white/80 border border-white shadow-sm group';
+          li.innerHTML = `
+            <input type="checkbox" class="cloud-check" ${task.done ? 'checked' : ''} />
+            <span class="flex-1 text-sm font-medium ${task.done ? 'line-through text-cloud-400' : 'text-cloud-900'}">${escapeHtml(task.text)}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeStyles[task.priority] || badgeStyles.santuy}">${escapeHtml(task.priority)}</span>
+            <button type="button" class="del-task text-cloud-400 hover:text-rose-500 text-sm font-bold px-1" title="Hapus">×</button>
+          `;
+          li.querySelector('input').addEventListener('change', () => {
+            task.done = !task.done;
+            Storage.set('daily_tasks', dailyTasksMap);
+            renderDailyTasks();
+            showToast(task.done ? 'Yeay, tugas selesai! ✨' : 'Tugas dibuka kembali', 'info');
+            if (task.done) petReact('happy', 'Yeay! Satu tugas beres, kamu keren banget! 🐾💙', 4200);
+          });
+          li.querySelector('.del-task').addEventListener('click', () => {
+            dailyTasksMap[dailySelectedDate] = tasks.filter(t => t.id !== task.id);
+            Storage.set('daily_tasks', dailyTasksMap);
+            renderDailyTasks();
+            renderDailyCalendar();
+            showToast('Tugas berhasil dihapus', 'delete');
+          });
+          list.appendChild(li);
+        });
+      }
+
+      document.getElementById('daily-task-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('daily-task-input');
+        const prio = document.getElementById('daily-task-priority').value;
+        const text = input.value.trim();
+        if (!text) return;
+        if (!dailyTasksMap[dailySelectedDate]) dailyTasksMap[dailySelectedDate] = [];
+        dailyTasksMap[dailySelectedDate].push({ id: uid(), text, priority: prio, done: false });
+        Storage.set('daily_tasks', dailyTasksMap);
+        input.value = '';
+        renderDailyTasks();
+        renderDailyCalendar();
+        showToast('Tugas harian ditambahkan ✨');
+      });
+
+      function renderDualNotes() {
+        const pair = dualNotesMap[dailySelectedDate] || { left: '', right: '' };
+        document.getElementById('dual-note-left').value = pair.left || '';
+        document.getElementById('dual-note-right').value = pair.right || '';
+      }
+
+      let dualTimer;
+      function saveDualNote(side, value) {
+        const pair = dualNotesMap[dailySelectedDate] || { left: '', right: '' };
+        pair[side] = value;
+        dualNotesMap[dailySelectedDate] = pair;
+        clearTimeout(dualTimer);
+        dualTimer = setTimeout(() => Storage.set('dual_notes', dualNotesMap), 350);
+      }
+      document.getElementById('dual-note-left').addEventListener('input', e => saveDualNote('left', e.target.value));
+      document.getElementById('dual-note-right').addEventListener('input', e => saveDualNote('right', e.target.value));
+
+      document.getElementById('daily-cal-prev').addEventListener('click', () => {
+        dailyMonth = (dailyMonth + 11) % 12;
+        Storage.set('daily_month', dailyMonth);
+        renderDailyCalendar();
+      });
+      document.getElementById('daily-cal-next').addEventListener('click', () => {
+        dailyMonth = (dailyMonth + 1) % 12;
+        Storage.set('daily_month', dailyMonth);
+        renderDailyCalendar();
+      });
+
+      function renderDailyAll() {
+        document.getElementById('daily-selected-label').textContent = formatDateID(dailySelectedDate);
+        renderDailyCalendar();
+        renderDailyMood();
+        renderDailyTasks();
+        renderDualNotes();
+      }
+      renderDailyAll();
+
+      // ---------------------------------------------------------
+      // 5. READING LIST & REFLEKSI BUKU
+      // ---------------------------------------------------------
+      let books = Storage.get('books', [
+        {
+          id: 'b1',
+          title: 'Atomic Habits',
+          author: 'James Clear',
+          status: 'Sedang Dibaca',
+          reflection: 'Perubahan 1% lebih baik setiap hari jauh lebih berkelanjutan dibanding mengejar kesempurnaan instan.'
+        }
+      ]);
+      let readingMood = Storage.get('reading_mood', '');
+      let bookFilter = 'all';
+      let selectedReflectionBookId = books[0]?.id || '';
+
+      const READING_MOODS = [
+        { key: 'semangat', emoji: '✨', label: 'Semangat Baca' },
+        { key: 'santai', emoji: '📖', label: 'Santai & Fokus' },
+        { key: 'kurang_mood', emoji: '🌥️', label: 'Kurang Mood' },
+        { key: 'lagi_males', emoji: '💤', label: 'Lagi Males' }
+      ];
+
+      const WARM_READING_QUOTES = [
+        'Tidak apa-apa kalau hari ini rasanya berat untuk membuka halaman pertama ☁️ Ingat lagi janji lembutmu pada diri sendiri: di tahun 2027 ini kamu ingin bertumbuh menjadi versi diri yang lebih baik, lebih tenang, dan lebih berwawasan. Coba baca 2 halaman saja—tidak perlu sempurna, yang penting tetap melangkah 💙',
+        'Lagi males itu manusiawi banget, kok 🧸 Tapi ingat ya, versi dirimu di akhir 2027 akan sangat berterima kasih setiap kali kamu memilih bertumbuh meski hanya 5 menit hari ini. Ambil minuman hangatmu, buka 1 bab pendek, dan nikmati pelan-pelan ✨',
+        'Kamu tidak harus menyelesaikan satu buku dalam sehari untuk menjadi versi dirimu yang lebih baik di 2027 🌤️ Satu paragraf hari ini tetap memberi nutrisi baru untuk pikiranmu. Yuk mulai pelan-pelan, kamu pasti bisa!'
+      ];
+      let warmQuoteIdx = 0;
+
+      function renderReadingMood() {
+        const container = document.getElementById('reading-mood-buttons');
+        container.innerHTML = '';
+        READING_MOODS.forEach(m => {
+          const active = readingMood === m.key;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `flex items-center justify-center gap-2 py-3 px-3 rounded-2xl border text-xs font-bold transition-all ${
+            active
+              ? 'bg-cloud-500 text-white border-cloud-600 shadow-md scale-[1.02]'
+              : 'bg-white/80 hover:bg-cloud-50 text-cloud-800 border-white'
+          }`;
+          btn.innerHTML = `<span class="text-lg">${m.emoji}</span><span>${m.label}</span>`;
+          btn.addEventListener('click', () => {
+            readingMood = m.key;
+            Storage.set('reading_mood', readingMood);
+            renderReadingMood();
+            showToast(`Mood membaca: ${m.label} ${m.emoji}`);
+            if (m.key === 'lagi_males' || m.key === 'kurang_mood') {
+              petReact('cheer', 'Meow~ Gpp kalau lagi males, coba baca 2 halaman aja ya buat versi terbaikmu di 2027 ☁️💙', 7000);
+            } else {
+              petReact('happy', 'Asik! Selamat menyelami buku favoritmu hari ini 📖✨', 4500);
+            }
+          });
+          container.appendChild(btn);
+        });
+
+        const box = document.getElementById('reading-motivation-box');
+        const needsWarmth = readingMood === 'lagi_males' || readingMood === 'kurang_mood';
+        box.classList.toggle('hidden', !needsWarmth);
+        if (needsWarmth) {
+          document.getElementById('reading-motivation-text').textContent = WARM_READING_QUOTES[warmQuoteIdx % WARM_READING_QUOTES.length];
+        }
+      }
+
+      document.getElementById('shuffle-reading-quote').addEventListener('click', () => {
+        warmQuoteIdx = (warmQuoteIdx + 1) % WARM_READING_QUOTES.length;
+        document.getElementById('reading-motivation-text').textContent = WARM_READING_QUOTES[warmQuoteIdx];
+      });
+
+      function renderBooks() {
+        document.getElementById('read-stat-total').textContent = books.length;
+        document.getElementById('read-stat-done').textContent = books.filter(b => b.status === 'Selesai').length;
+
+        const filtered = bookFilter === 'all' ? books : books.filter(b => b.status === bookFilter);
+        const list = document.getElementById('book-list');
+        list.innerHTML = '';
+
+        if (!filtered.length) {
+          list.innerHTML = `<div class="md:col-span-2 text-center py-8 text-xs text-cloud-500 bg-white/50 rounded-2xl border border-dashed border-cloud-200">Belum ada buku di kategori ini 📚</div>`;
+        } else {
+          filtered.forEach(book => {
+            const isSelected = book.id === selectedReflectionBookId;
+            const statusColor = book.status === 'Selesai'
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+              : book.status === 'Sedang Dibaca'
+                ? 'bg-cloud-100 text-cloud-800 border-cloud-300'
+                : 'bg-amber-50 text-amber-700 border-amber-200';
+
+            const card = document.createElement('div');
+            card.className = `p-4 rounded-2xl border transition-all ${
+              isSelected ? 'bg-white border-cloud-400 shadow-md' : 'bg-white/75 border-white hover:bg-white/95'
+            }`;
+            card.innerHTML = `
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex-1 min-w-0">
+                  <h4 class="font-serif text-xl font-bold text-cloud-900 truncate">${escapeHtml(book.title)}</h4>
+                  <p class="text-xs text-cloud-600 font-medium">oleh ${escapeHtml(book.author)}</p>
+                </div>
+                <button type="button" class="del-book text-cloud-400 hover:text-rose-500 font-bold text-base px-1" title="Hapus buku">×</button>
+              </div>
+              <div class="mt-3 flex items-center justify-between gap-2">
+                <select class="book-status-sel text-[11px] font-bold px-2.5 py-1 rounded-full border ${statusColor}">
+                  <option value="Ingin Dibaca" ${book.status === 'Ingin Dibaca' ? 'selected' : ''}>Ingin Dibaca</option>
+                  <option value="Sedang Dibaca" ${book.status === 'Sedang Dibaca' ? 'selected' : ''}>Sedang Dibaca</option>
+                  <option value="Selesai" ${book.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+                </select>
+                <button type="button" class="open-refl text-[11px] font-bold text-cloud-600 hover:text-cloud-900 underline">
+                  ${book.reflection ? 'Lihat Refleksi ✍️' : 'Tulis Refleksi'}
+                </button>
+              </div>
+            `;
+            card.querySelector('.book-status-sel').addEventListener('change', (e) => {
+              book.status = e.target.value;
+              Storage.set('books', books);
+              renderBooks();
+              showToast(`Status "${book.title}" diubah ke ${book.status} 📖`);
+            });
+            card.querySelector('.open-refl').addEventListener('click', () => {
+              selectedReflectionBookId = book.id;
+              renderBooks();
+              renderReflectionBox();
+              document.getElementById('book-reflection-textarea').focus();
+            });
+            card.querySelector('.del-book').addEventListener('click', () => {
+              books = books.filter(b => b.id !== book.id);
+              if (selectedReflectionBookId === book.id) selectedReflectionBookId = books[0]?.id || '';
+              Storage.set('books', books);
+              renderBooks();
+              renderReflectionBox();
+              showToast('Buku dihapus dari daftar', 'delete');
+            });
+            list.appendChild(card);
+          });
+        }
+        renderReflectionBox();
+      }
+
+      function renderReflectionBox() {
+        const sel = document.getElementById('reflection-book-select');
+        const ta = document.getElementById('book-reflection-textarea');
+        sel.innerHTML = '';
+        if (!books.length) {
+          sel.innerHTML = '<option value="">Belum ada buku</option>';
+          ta.value = '';
+          ta.disabled = true;
+          return;
+        }
+        ta.disabled = false;
+        if (!books.some(b => b.id === selectedReflectionBookId)) {
+          selectedReflectionBookId = books[0].id;
+        }
+        books.forEach(b => {
+          const opt = document.createElement('option');
+          opt.value = b.id;
+          opt.textContent = `${b.title} — ${b.author}`;
+          opt.selected = b.id === selectedReflectionBookId;
+          sel.appendChild(opt);
+        });
+        const current = books.find(b => b.id === selectedReflectionBookId);
+        ta.value = current ? (current.reflection || '') : '';
+      }
+
+      document.getElementById('reflection-book-select').addEventListener('change', (e) => {
+        selectedReflectionBookId = e.target.value;
+        renderBooks();
+      });
+
+      document.getElementById('save-reflection-btn').addEventListener('click', () => {
+        const current = books.find(b => b.id === selectedReflectionBookId);
+        if (!current) return;
+        current.reflection = document.getElementById('book-reflection-textarea').value;
+        Storage.set('books', books);
+        renderBooks();
+        showToast('Refleksi buku tersimpan rapi! ✨');
+      });
+
+      document.getElementById('book-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('book-title-input').value.trim();
+        const author = document.getElementById('book-author-input').value.trim();
+        const status = document.getElementById('book-status-input').value;
+        if (!title || !author) return;
+        const newBook = { id: uid(), title, author, status, reflection: '' };
+        books.unshift(newBook);
+        selectedReflectionBookId = newBook.id;
+        Storage.set('books', books);
+        document.getElementById('book-title-input').value = '';
+        document.getElementById('book-author-input').value = '';
+        renderBooks();
+        showToast(`Buku "${title}" ditambahkan ke Reading List 📚`);
+      });
+
+      document.querySelectorAll('.book-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          bookFilter = btn.dataset.filter;
+          document.querySelectorAll('.book-filter-btn').forEach(b => {
+            const active = b.dataset.filter === bookFilter;
+            b.className = `book-filter-btn px-3 py-1 rounded-full text-xs font-bold ${
+              active ? 'bg-cloud-500 text-white' : 'bg-white/80 text-cloud-700 border border-cloud-200'
+            }`;
+          });
+          renderBooks();
+        });
+      });
+
+      renderReadingMood();
+      renderBooks();
+
+      // ---------------------------------------------------------
+      // 6. JURNAL & PAPAN CORKBOARD INTERAKTIF (DRAG & DROP)
+      // ---------------------------------------------------------
+      let corkItems = Storage.get('cork_items', [
+        {
+          id: 'ck1',
+          type: 'note',
+          text: '2027 Wish List ☁️\n- Lebih sabar & konsisten\n- Selesai skripsi tepat waktu\n- Banyak momen bahagia!',
+          color: 'blue',
+          x: 42,
+          y: 68,
+          rot: -3,
+          z: 2
+        },
+        {
+          id: 'ck2',
+          type: 'note',
+          text: 'Pengingat lembut:\nKamu boleh istirahat, tapi jangan berhenti bertumbuh ya 💙',
+          color: 'cream',
+          x: 270,
+          y: 110,
+          rot: 2.5,
+          z: 3
+        }
+      ]);
+
+      let topZ = corkItems.reduce((acc, it) => Math.max(acc, it.z || 1), 5);
+      const corkLayer = document.getElementById('corkboard-items-layer');
+      const corkCanvas = document.getElementById('corkboard-canvas');
+
+      const NOTE_COLORS = {
+        blue: 'bg-[#e3f1ff] border-[#beddff] text-cloud-900',
+        cream: 'bg-[#fff7d9] border-[#f6e4a8] text-amber-950',
+        pink: 'bg-[#ffe8ef] border-[#fbcfe0] text-rose-950',
+        mint: 'bg-[#e3f9ef] border-[#bcebd7] text-emerald-950'
+      };
+
+      function renderCorkboard() {
+        corkLayer.innerHTML = '';
+        corkItems.forEach(item => {
+          const el = document.createElement('div');
+          el.className = 'cork-item group';
+          el.style.left = `${item.x}px`;
+          el.style.top = `${item.y}px`;
+          el.style.zIndex = item.z || 2;
+          el.style.transform = `rotate(${item.rot || 0}deg)`;
+
+          if (item.type === 'note') {
+            el.innerHTML = `
+              <div class="relative w-48 sm:w-52 p-4 pt-5 rounded-sm border shadow-md ${NOTE_COLORS[item.color] || NOTE_COLORS.cream}">
+                <span class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gradient-to-br from-rose-300 to-rose-500 border border-white shadow"></span>
+                <button type="button" class="cork-del opacity-0 group-hover:opacity-100 transition-opacity absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold shadow flex items-center justify-center" title="Hapus">×</button>
+                <p class="font-hand text-xl leading-snug whitespace-pre-wrap break-words">${escapeHtml(item.text)}</p>
+              </div>
+            `;
+          } else if (item.type === 'photo') {
+            el.innerHTML = `
+              <div class="relative w-44 sm:w-48 bg-white p-2.5 pb-6 rounded-[4px] shadow-lg border border-stone-200">
+                <span class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gradient-to-br from-cloud-400 to-cloud-600 border border-white shadow"></span>
+                <button type="button" class="cork-del opacity-0 group-hover:opacity-100 transition-opacity absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold shadow flex items-center justify-center" title="Hapus">×</button>
+                <div class="w-full aspect-square overflow-hidden bg-cloud-50 rounded-[2px]">
+                  <img src="${item.src}" alt="Polaroid" draggable="false" class="w-full h-full object-cover pointer-events-none" />
+                </div>
+                <p class="font-hand text-lg text-cloud-900 text-center mt-2 leading-tight break-words">${escapeHtml(item.caption || 'memory ☁️')}</p>
+              </div>
+            `;
+          } else if (item.type === 'sticker') {
+            // NO white box frame — blends directly on corkboard with drop-shadow + mix-blend-mode: multiply
+            el.innerHTML = `
+              <div class="relative inline-block">
+                <button type="button" class="cork-del opacity-0 group-hover:opacity-100 transition-opacity absolute -top-2 -right-2 z-10 w-6 h-6 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold shadow flex items-center justify-center" title="Hapus stiker">×</button>
+                <img src="${item.src}" alt="Stiker" draggable="false" class="cork-sticker-img w-28 sm:w-32 max-h-36 object-contain" />
+              </div>
+            `;
+          }
+
+          // Delete button
+          el.querySelector('.cork-del').addEventListener('pointerdown', (e) => e.stopPropagation());
+          el.querySelector('.cork-del').addEventListener('click', (e) => {
+            e.stopPropagation();
+            corkItems = corkItems.filter(it => it.id !== item.id);
+            Storage.set('cork_items', corkItems);
+            renderCorkboard();
+            showToast('Item dihapus dari papan corkboard', 'delete');
+          });
+
+          // Drag & Drop pointer handler
+          el.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('.cork-del')) return;
+            e.preventDefault();
+            topZ += 1;
+            item.z = topZ;
+            el.style.zIndex = topZ;
+
+            const startX = e.clientX;
+            const startY = e.clientY;
+            const origX = item.x;
+            const origY = item.y;
+            const boardRect = corkCanvas.getBoundingClientRect();
+            const elRect = el.getBoundingClientRect();
+
+            el.setPointerCapture(e.pointerId);
+
+            const onMove = (mv) => {
+              const dx = mv.clientX - startX;
+              const dy = mv.clientY - startY;
+              const maxX = Math.max(10, boardRect.width - elRect.width - 28);
+              const maxY = Math.max(10, boardRect.height - elRect.height - 10);
+              item.x = Math.max(8, Math.min(maxX, Math.round(origX + dx)));
+              item.y = Math.max(8, Math.min(maxY, Math.round(origY + dy)));
+              el.style.left = `${item.x}px`;
+              el.style.top = `${item.y}px`;
+            };
+
+            const onUp = () => {
+              el.removeEventListener('pointermove', onMove);
+              el.removeEventListener('pointerup', onUp);
+              el.removeEventListener('pointercancel', onUp);
+              Storage.set('cork_items', corkItems);
+            };
+
+            el.addEventListener('pointermove', onMove);
+            el.addEventListener('pointerup', onUp);
+            el.addEventListener('pointercancel', onUp);
+          });
+
+          corkLayer.appendChild(el);
+        });
+      }
+
+      document.getElementById('open-note-modal-btn').addEventListener('click', () => openModal('note-modal'));
+      document.getElementById('open-photo-modal-btn').addEventListener('click', () => openModal('photo-modal'));
+
+      document.getElementById('cork-note-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = document.getElementById('cork-note-text').value.trim();
+        const color = document.querySelector('input[name="noteColor"]:checked')?.value || 'blue';
+        if (!text) return;
+        topZ += 1;
+        corkItems.push({
+          id: uid(),
+          type: 'note',
+          text,
+          color,
+          x: 40 + Math.floor(Math.random() * 180),
+          y: 60 + Math.floor(Math.random() * 160),
+          rot: (Math.random() * 8 - 4).toFixed(1),
+          z: topZ
+        });
+        Storage.set('cork_items', corkItems);
+        document.getElementById('cork-note-text').value = '';
+        closeModal('note-modal');
+        renderCorkboard();
+        showToast('Catatan baru ditempel ke papan! 📌');
+      });
+
+      document.getElementById('cork-photo-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fileInput = document.getElementById('cork-photo-file');
+        const file = fileInput.files[0];
+        if (!file) return;
+        const caption = document.getElementById('cork-photo-caption').value.trim() || '2027 memory ☁️';
+        try {
+          const src = await compressImageFile(file, 520, 0.8, false);
+          topZ += 1;
+          corkItems.push({
+            id: uid(),
+            type: 'photo',
+            src,
+            caption,
+            x: 60 + Math.floor(Math.random() * 180),
+            y: 60 + Math.floor(Math.random() * 140),
+            rot: (Math.random() * 10 - 5).toFixed(1),
+            z: topZ
+          });
+          if (Storage.set('cork_items', corkItems)) {
+            fileInput.value = '';
+            document.getElementById('cork-photo-caption').value = '';
+            closeModal('photo-modal');
+            renderCorkboard();
+            showToast('Foto polaroid berhasil ditempel! 📷');
+          }
+        } catch {
+          showToast('Gagal memproses foto.', 'warn');
+        }
+      });
+
+      document.getElementById('cork-sticker-upload').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const src = await compressImageFile(file, 360, 0.85, true);
+          topZ += 1;
+          corkItems.push({
+            id: uid(),
+            type: 'sticker',
+            src,
+            x: 100 + Math.floor(Math.random() * 200),
+            y: 80 + Math.floor(Math.random() * 180),
+            rot: (Math.random() * 14 - 7).toFixed(1),
+            z: topZ
+          });
+          if (Storage.set('cork_items', corkItems)) {
+            renderCorkboard();
+            showToast('Stiker baru menyatu di papan! ✨');
+          }
+        } catch {
+          showToast('Gagal mengunggah stiker.', 'warn');
+        }
+        e.target.value = '';
+      });
+
+      renderCorkboard();
+
+      // Journal Entries
+      let journals = Storage.get('journals', []);
+      function renderJournals() {
+        const list = document.getElementById('journal-list');
+        if (!journals.length) {
+          list.innerHTML = `<div class="md:col-span-2 text-center py-6 text-xs text-cloud-500 bg-white/50 rounded-xl border border-dashed border-cloud-200">Belum ada entri jurnal. Tulis cerita pertamamu di 2027 ☁️</div>`;
+          return;
+        }
+        list.innerHTML = '';
+        journals.forEach(j => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-2xl bg-white/80 border border-white shadow-sm';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-bold text-cloud-500">${formatDateID(j.date)}</p>
+                <h4 class="font-serif text-xl font-bold text-cloud-900">${escapeHtml(j.title)}</h4>
+              </div>
+              <button type="button" class="del-j text-cloud-400 hover:text-rose-500 font-bold px-1">×</button>
+            </div>
+            <p class="text-sm text-cloud-800 mt-2 whitespace-pre-wrap leading-relaxed">${escapeHtml(j.body)}</p>
+          `;
+          card.querySelector('.del-j').addEventListener('click', () => {
+            journals = journals.filter(x => x.id !== j.id);
+            Storage.set('journals', journals);
+            renderJournals();
+            showToast('Entri jurnal dihapus', 'delete');
+          });
+          list.appendChild(card);
+        });
+      }
+
+      document.getElementById('journal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('journal-title-input').value.trim();
+        const date = document.getElementById('journal-date-input').value;
+        const body = document.getElementById('journal-body-input').value.trim();
+        if (!title || !body) return;
+        journals.unshift({ id: uid(), title, date, body });
+        Storage.set('journals', journals);
+        document.getElementById('journal-title-input').value = '';
+        document.getElementById('journal-body-input').value = '';
+        renderJournals();
+        showToast('Entri jurnal berhasil disimpan ✍️');
+      });
+      renderJournals();
+
+      // ---------------------------------------------------------
+      // 7. MONEY MANAGEMENT & CATATAN HUTANG
+      // ---------------------------------------------------------
+      let transactions = Storage.get('money_tx', []);
+      let debts = Storage.get('money_debts', []);
+
+      function renderMoney() {
+        let totalIn = 0, totalOut = 0;
+        transactions.forEach(t => {
+          if (t.type === 'income') totalIn += Number(t.amount) || 0;
+          else totalOut += Number(t.amount) || 0;
+        });
+        document.getElementById('money-total-in').textContent = formatRp(totalIn);
+        document.getElementById('money-total-out').textContent = formatRp(totalOut);
+        const net = totalIn - totalOut;
+        const netEl = document.getElementById('money-net-balance');
+        netEl.textContent = (net < 0 ? '- ' : '') + formatRp(Math.abs(net));
+        netEl.className = `font-serif text-3xl font-bold mt-1 ${net < 0 ? 'text-rose-600' : 'text-cloud-900'}`;
+
+        const list = document.getElementById('tx-list');
+        if (!transactions.length) {
+          list.innerHTML = `<div class="text-center py-6 text-xs text-cloud-500 bg-white/50 rounded-xl border border-dashed border-cloud-200">Belum ada transaksi tercatat 💳</div>`;
+          return;
+        }
+        list.innerHTML = '';
+        transactions.forEach(t => {
+          const isIn = t.type === 'income';
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-3 p-3 rounded-xl bg-white/80 border border-white shadow-sm';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-sm text-cloud-900">${escapeHtml(t.desc)}</span>
+                ${t.category ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cloud-100 text-cloud-700">${escapeHtml(t.category)}</span>` : ''}
+              </div>
+              <p class="text-[11px] text-cloud-500">${formatDateID(t.date)}</p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="font-bold text-sm ${isIn ? 'text-emerald-600' : 'text-rose-500'}">${isIn ? '+' : '-'} ${formatRp(t.amount)}</span>
+              <button type="button" class="del-tx text-cloud-400 hover:text-rose-500 font-bold px-1">×</button>
+            </div>
+          `;
+          row.querySelector('.del-tx').addEventListener('click', () => {
+            transactions = transactions.filter(x => x.id !== t.id);
+            Storage.set('money_tx', transactions);
+            renderMoney();
+            showToast('Transaksi dihapus', 'delete');
+          });
+          list.appendChild(row);
+        });
+      }
+
+      document.getElementById('tx-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.getElementById('tx-type').value;
+        const desc = document.getElementById('tx-desc').value.trim();
+        const category = document.getElementById('tx-category').value.trim();
+        const amount = Number(document.getElementById('tx-amount').value);
+        const date = document.getElementById('tx-date').value;
+        if (!desc || !amount) return;
+        transactions.unshift({ id: uid(), type, desc, category, amount, date });
+        Storage.set('money_tx', transactions);
+        document.getElementById('tx-desc').value = '';
+        document.getElementById('tx-category').value = '';
+        document.getElementById('tx-amount').value = '';
+        renderMoney();
+        showToast(type === 'income' ? 'Pemasukan tercatat ✨' : 'Pengeluaran tercatat 💸');
+      });
+
+      function renderDebts() {
+        let totalHutang = 0, totalPiutang = 0, totalPaid = 0;
+        debts.forEach(d => {
+          if (d.paid) {
+            totalPaid++;
+          } else if (d.type === 'hutang') {
+            totalHutang += Number(d.amount) || 0;
+          } else {
+            totalPiutang += Number(d.amount) || 0;
+          }
+        });
+        document.getElementById('debt-total-hutang').textContent = formatRp(totalHutang);
+        document.getElementById('debt-total-piutang').textContent = formatRp(totalPiutang);
+        document.getElementById('debt-total-paid').textContent = totalPaid;
+
+        const list = document.getElementById('debt-list');
+        if (!debts.length) {
+          list.innerHTML = `<div class="text-center py-6 text-xs text-cloud-500 bg-white/50 rounded-xl border border-dashed border-cloud-200">Belum ada catatan hutang/piutang. Alhamdulillah tenang ☁️</div>`;
+          return;
+        }
+        list.innerHTML = '';
+        debts.forEach(d => {
+          const isHutang = d.type === 'hutang';
+          const card = document.createElement('div');
+          card.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl border transition ${
+            d.paid ? 'bg-white/50 border-emerald-200/80 opacity-75' : 'bg-white/85 border-white shadow-sm'
+          }`;
+          card.innerHTML = `
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${isHutang ? 'bg-rose-100 text-rose-700' : 'bg-sky-100 text-sky-700'}">
+                  ${isHutang ? 'Hutang' : 'Piutang'}
+                </span>
+                <span class="font-bold text-sm ${d.paid ? 'line-through text-cloud-500' : 'text-cloud-900'}">${escapeHtml(d.name)}</span>
+                ${d.paid ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✓ Lunas</span>' : ''}
+              </div>
+              <p class="text-xs text-cloud-600">
+                Jatuh tempo: <span class="font-semibold">${formatDateID(d.due)}</span>
+                ${d.note ? ` · ${escapeHtml(d.note)}` : ''}
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-bold text-sm mr-1 ${d.paid ? 'line-through text-cloud-400' : (isHutang ? 'text-rose-600' : 'text-sky-700')}">${formatRp(d.amount)}</span>
+              <button type="button" class="toggle-paid px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                d.paid ? 'bg-cloud-100 text-cloud-700 hover:bg-cloud-200' : 'bg-emerald-500 hover:bg-emerald-600 text-white'
+              }">
+                ${d.paid ? 'Batal Lunas' : 'Tandai Lunas'}
+              </button>
+              <button type="button" class="del-debt px-2 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-500 text-xs font-bold">Hapus</button>
+            </div>
+          `;
+          card.querySelector('.toggle-paid').addEventListener('click', () => {
+            d.paid = !d.paid;
+            Storage.set('money_debts', debts);
+            renderDebts();
+            showToast(d.paid ? `Alhamdulillah, catatan ${d.name} ditandai Lunas! ✨` : 'Status lunas dibatalkan');
+          });
+          card.querySelector('.del-debt').addEventListener('click', () => {
+            debts = debts.filter(x => x.id !== d.id);
+            Storage.set('money_debts', debts);
+            renderDebts();
+            showToast('Catatan hutang/piutang dihapus', 'delete');
+          });
+          list.appendChild(card);
+        });
+      }
+
+      document.getElementById('debt-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.getElementById('debt-type').value;
+        const name = document.getElementById('debt-name').value.trim();
+        const amount = Number(document.getElementById('debt-amount').value);
+        const due = document.getElementById('debt-due').value;
+        const note = document.getElementById('debt-note').value.trim();
+        if (!name || !amount) return;
+        debts.unshift({ id: uid(), type, name, amount, due, note, paid: false });
+        Storage.set('money_debts', debts);
+        document.getElementById('debt-name').value = '';
+        document.getElementById('debt-amount').value = '';
+        document.getElementById('debt-note').value = '';
+        renderDebts();
+        showToast(`Catatan ${type === 'hutang' ? 'Hutang' : 'Piutang'} ditambahkan 🧾`);
+      });
+
+      renderMoney();
+      renderDebts();
+
+      // ---------------------------------------------------------
+      // 8. IBADAH CHECKLIST
+      // ---------------------------------------------------------
+      const DEFAULT_IBADAH = [
+        { id: 'ib1', label: 'Sholat Subuh', isDefault: true },
+        { id: 'ib2', label: 'Sholat Dzuhur', isDefault: true },
+        { id: 'ib3', label: 'Sholat Ashar', isDefault: true },
+        { id: 'ib4', label: 'Sholat Maghrib', isDefault: true },
+        { id: 'ib5', label: 'Sholat Isya', isDefault: true },
+        { id: 'ib6', label: 'Sholat Dhuha', isDefault: true },
+        { id: 'ib7', label: 'Sholat Tahajud / Witir', isDefault: true },
+        { id: 'ib8', label: 'Tilawah Al-Qur\'an', isDefault: true },
+        { id: 'ib9', label: 'Dzikir Pagi & Petang', isDefault: true },
+        { id: 'ib10', label: 'Sedekah / Kebaikan Hari Ini', isDefault: true }
+      ];
+
+      let ibadahItems = Storage.get('ibadah_items', DEFAULT_IBADAH);
+      let ibadahRecords = Storage.get('ibadah_records', {});
+      let ibadahDoaMap = Storage.get('ibadah_doa', {});
+      let ibadahDate = Storage.get('ibadah_date', '2027-01-01');
+
+      const ibadahDatePicker = document.getElementById('ibadah-date-picker');
+      ibadahDatePicker.value = ibadahDate;
+
+      function renderIbadah() {
+        const checkedMap = ibadahRecords[ibadahDate] || {};
+        const list = document.getElementById('ibadah-list');
+        list.innerHTML = '';
+
+        let doneCount = 0;
+        ibadahItems.forEach(item => {
+          const isChecked = !!checkedMap[item.id];
+          if (isChecked) doneCount++;
+
+          const row = document.createElement('label');
+          row.className = `clickable flex items-center justify-between gap-2.5 p-3 rounded-xl border transition ${
+            isChecked ? 'bg-cloud-100/80 border-cloud-300' : 'bg-white/80 hover:bg-white border-white'
+          }`;
+          row.innerHTML = `
+            <span class="flex items-center gap-2.5 min-w-0">
+              <input type="checkbox" class="cloud-check" ${isChecked ? 'checked' : ''} />
+              <span class="text-sm font-semibold truncate ${isChecked ? 'text-cloud-900' : 'text-cloud-800'}">${escapeHtml(item.label)}</span>
+            </span>
+            ${!item.isDefault ? '<button type="button" class="del-ib text-cloud-400 hover:text-rose-500 font-bold text-sm px-1">×</button>' : ''}
+          `;
+          row.querySelector('input').addEventListener('change', (e) => {
+            if (!ibadahRecords[ibadahDate]) ibadahRecords[ibadahDate] = {};
+            ibadahRecords[ibadahDate][item.id] = e.target.checked;
+            Storage.set('ibadah_records', ibadahRecords);
+            renderIbadah();
+            if (e.target.checked) {
+              showToast(`Alhamdulillah, ${item.label} tercatat 🌙`);
+              petReact('happy', `Alhamdulillah! Semangat istiqamah ya~ 🌙💙`, 4200);
+            }
+          });
+          const delBtn = row.querySelector('.del-ib');
+          if (delBtn) {
+            delBtn.addEventListener('click', (e) => {
+              e.preventDefault();
+              ibadahItems = ibadahItems.filter(x => x.id !== item.id);
+              Storage.set('ibadah_items', ibadahItems);
+              renderIbadah();
+              showToast('Item ibadah dihapus', 'delete');
+            });
+          }
+          list.appendChild(row);
+        });
+
+        const total = ibadahItems.length;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
+        document.getElementById('ibadah-progress-text').textContent = `${doneCount} / ${total} (${pct}%)`;
+        document.getElementById('ibadah-progress-bar').style.width = `${pct}%`;
+        document.getElementById('ibadah-doa-note').value = ibadahDoaMap[ibadahDate] || '';
+      }
+
+      ibadahDatePicker.addEventListener('change', (e) => {
+        ibadahDate = e.target.value || '2027-01-01';
+        Storage.set('ibadah_date', ibadahDate);
+        renderIbadah();
+      });
+
+      document.getElementById('ibadah-add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('ibadah-custom-input');
+        const label = input.value.trim();
+        if (!label) return;
+        ibadahItems.push({ id: uid(), label, isDefault: false });
+        Storage.set('ibadah_items', ibadahItems);
+        input.value = '';
+        renderIbadah();
+        showToast('Checklist ibadah kustom ditambahkan 🌙');
+      });
+
+      let doaTimer;
+      document.getElementById('ibadah-doa-note').addEventListener('input', (e) => {
+        ibadahDoaMap[ibadahDate] = e.target.value;
+        clearTimeout(doaTimer);
+        doaTimer = setTimeout(() => Storage.set('ibadah_doa', ibadahDoaMap), 350);
+      });
+
+      renderIbadah();
+
+      // ---------------------------------------------------------
+      // 9. KARIR (KALENDER KERJA & KARIR BEBAS 2027)
+      // ---------------------------------------------------------
+      let careerMonth = Storage.get('career_month', 0);
+      let careerSelectedDate = Storage.get('career_selected_date', '2027-01-01');
+      let careerCategories = Storage.get('career_categories', ['Kerja', 'Magang', 'Freelance', 'Interview', 'Skill Up', 'Networking']);
+      let careerEvents = Storage.get('career_events', [
+        {
+          id: 'cr1',
+          date: '2027-01-04',
+          title: 'Update CV & Portofolio 2027',
+          category: 'Skill Up',
+          status: 'Rencana',
+          detail: 'Rapikan proyek terbaru dan tambahkan studi kasus terbaik.'
+        }
+      ]);
+
+      function renderCareerCategories(selectedVal) {
+        const sel = document.getElementById('career-category');
+        sel.innerHTML = '';
+        careerCategories.forEach(cat => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = `🏷️ ${cat}`;
+          if (cat === selectedVal) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
+
+      document.getElementById('career-add-cat-toggle').addEventListener('click', () => {
+        document.getElementById('career-new-cat-row').classList.toggle('hidden');
+      });
+
+      document.getElementById('career-save-cat-btn').addEventListener('click', () => {
+        const input = document.getElementById('career-new-cat-input');
+        const val = input.value.trim();
+        if (!val) return;
+        if (!careerCategories.includes(val)) {
+          careerCategories.push(val);
+          Storage.set('career_categories', careerCategories);
+        }
+        renderCareerCategories(val);
+        input.value = '';
+        document.getElementById('career-new-cat-row').classList.add('hidden');
+        showToast(`Kategori "${val}" ditambahkan 🏷️`);
+      });
+
+      function renderCareerCalendar() {
+        document.getElementById('career-cal-month-title').textContent = `${MONTHS_ID[careerMonth]} 2027`;
+        document.getElementById('career-total-count').textContent = careerEvents.length;
+
+        const grid = document.getElementById('career-cal-grid');
+        grid.innerHTML = '';
+        const { firstDay, totalDays } = buildCalendarDays(2027, careerMonth);
+
+        for (let i = 0; i < firstDay; i++) grid.innerHTML += '<div></div>';
+
+        for (let d = 1; d <= totalDays; d++) {
+          const iso = toIso2027(careerMonth, d);
+          const isSelected = iso === careerSelectedDate;
+          const dayItems = careerEvents.filter(ev => ev.date === iso);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `min-h-[62px] flex flex-col items-center justify-start p-1.5 rounded-xl border text-xs transition-all overflow-hidden ${
+            isSelected
+              ? 'bg-gradient-to-br from-cloud-500 to-cloud-600 text-white border-cloud-600 shadow-md'
+              : 'bg-white/75 hover:bg-cloud-100/85 text-cloud-900 border-white'
+          }`;
+
+          let labelHtml = '';
+          if (dayItems.length > 0) {
+            const first = dayItems[0];
+            labelHtml = `
+              <span class="mt-1 w-full truncate text-[9px] font-bold px-1 py-0.5 rounded ${
+                isSelected ? 'bg-white/25 text-white' : 'bg-cloud-100 text-cloud-800'
+              }">${escapeHtml(first.title)}</span>
+              ${dayItems.length > 1 ? `<span class="text-[9px] mt-0.5 ${isSelected ? 'text-cloud-100' : 'text-cloud-500'}">+${dayItems.length - 1} lagi</span>` : ''}
+            `;
+          }
+
+          btn.innerHTML = `<span class="font-bold">${d}</span>${labelHtml}`;
+          btn.addEventListener('click', () => {
+            careerSelectedDate = iso;
+            Storage.set('career_selected_date', iso);
+            resetCareerForm();
+            renderCareerAll();
+          });
+          grid.appendChild(btn);
+        }
+      }
+
+      function resetCareerForm() {
+        document.getElementById('career-edit-id').value = '';
+        document.getElementById('career-title').value = '';
+        document.getElementById('career-status').value = 'Rencana';
+        document.getElementById('career-detail').value = '';
+        document.getElementById('career-submit-btn').textContent = '+ Simpan ke Tanggal Ini';
+        document.getElementById('career-cancel-edit').classList.add('hidden');
+      }
+
+      document.getElementById('career-cancel-edit').addEventListener('click', resetCareerForm);
+
+      function renderCareerDayList() {
+        document.getElementById('career-selected-label').textContent = formatDateID(careerSelectedDate);
+        const list = document.getElementById('career-day-list');
+        const items = careerEvents.filter(ev => ev.date === careerSelectedDate);
+
+        if (!items.length) {
+          list.innerHTML = `<div class="text-center py-6 text-xs text-cloud-500 bg-white/50 rounded-xl border border-dashed border-cloud-200">Belum ada catatan kerja/karir di tanggal ini 💼</div>`;
+          return;
+        }
+
+        list.innerHTML = '';
+        items.forEach(ev => {
+          const isDone = ev.status === 'Selesai';
+          const card = document.createElement('div');
+          card.className = `p-3.5 rounded-2xl border transition ${
+            isDone ? 'bg-emerald-50/70 border-emerald-200' : 'bg-white/85 border-white shadow-sm'
+          }`;
+          card.innerHTML = `
+            <div class="flex items-start gap-2.5">
+              <input type="checkbox" class="cloud-check mt-0.5" ${isDone ? 'checked' : ''} title="Tandai selesai" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-bold text-sm ${isDone ? 'line-through text-cloud-500' : 'text-cloud-900'}">${escapeHtml(ev.title)}</span>
+                </div>
+                <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cloud-100 text-cloud-800">${escapeHtml(ev.category)}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                    isDone ? 'bg-emerald-100 text-emerald-700' : ev.status === 'Proses' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'
+                  }">${escapeHtml(ev.status)}</span>
+                </div>
+                ${ev.detail ? `<p class="text-xs text-cloud-700 mt-1.5 whitespace-pre-wrap">${escapeHtml(ev.detail)}</p>` : ''}
+              </div>
+              <div class="flex flex-col gap-1 shrink-0">
+                <button type="button" class="edit-ev text-[11px] font-bold text-cloud-600 hover:text-cloud-900">Edit</button>
+                <button type="button" class="del-ev text-[11px] font-bold text-rose-500 hover:text-rose-700">Hapus</button>
+              </div>
+            </div>
+          `;
+          card.querySelector('input').addEventListener('change', (e) => {
+            ev.status = e.target.checked ? 'Selesai' : 'Rencana';
+            Storage.set('career_events', careerEvents);
+            renderCareerAll();
+            showToast(e.target.checked ? 'Agenda karir ditandai selesai! ✨' : 'Status agenda dibuka kembali');
+          });
+          card.querySelector('.edit-ev').addEventListener('click', () => {
+            document.getElementById('career-edit-id').value = ev.id;
+            document.getElementById('career-title').value = ev.title;
+            renderCareerCategories(ev.category);
+            document.getElementById('career-status').value = ev.status;
+            document.getElementById('career-detail').value = ev.detail || '';
+            document.getElementById('career-submit-btn').textContent = '💾 Perbarui Agenda';
+            document.getElementById('career-cancel-edit').classList.remove('hidden');
+            document.getElementById('career-title').focus();
+          });
+          card.querySelector('.del-ev').addEventListener('click', () => {
+            careerEvents = careerEvents.filter(x => x.id !== ev.id);
+            Storage.set('career_events', careerEvents);
+            renderCareerAll();
+            showToast('Catatan karir dihapus', 'delete');
+          });
+          list.appendChild(card);
+        });
+      }
+
+      document.getElementById('career-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('career-edit-id').value;
+        const title = document.getElementById('career-title').value.trim();
+        const category = document.getElementById('career-category').value;
+        const status = document.getElementById('career-status').value;
+        const detail = document.getElementById('career-detail').value.trim();
+        if (!title) return;
+
+        if (editId) {
+          const target = careerEvents.find(x => x.id === editId);
+          if (target) {
+            target.title = title;
+            target.category = category;
+            target.status = status;
+            target.detail = detail;
+          }
+          showToast('Catatan karir diperbarui ✨');
+        } else {
+          careerEvents.push({ id: uid(), date: careerSelectedDate, title, category, status, detail });
+          showToast('Catatan karir ditambahkan ke kalender 💼');
+        }
+        Storage.set('career_events', careerEvents);
+        resetCareerForm();
+        renderCareerAll();
+      });
+
+      document.getElementById('career-cal-prev').addEventListener('click', () => {
+        careerMonth = (careerMonth + 11) % 12;
+        Storage.set('career_month', careerMonth);
+        renderCareerCalendar();
+      });
+      document.getElementById('career-cal-next').addEventListener('click', () => {
+        careerMonth = (careerMonth + 1) % 12;
+        Storage.set('career_month', careerMonth);
+        renderCareerCalendar();
+      });
+
+      function renderCareerAll() {
+        renderCareerCalendar();
+        renderCareerDayList();
+      }
+      renderCareerCategories(careerCategories[0]);
+      renderCareerAll();
+
+      // ---------------------------------------------------------
+      // 10. SKRIPSI MANAGEMENT + MOOD MOTIVATION
+      // ---------------------------------------------------------
+      let skripsiMeta = Storage.get('skripsi_meta', { title: '', advisor: '' });
+      let skripsiMood = Storage.get('skripsi_mood', '');
+      let skripsiChapters = Storage.get('skripsi_chapters', [
+        { id: 'sk1', name: 'BAB I — Pendahuluan & Rumusan Masalah', target: '2027-02-01', status: 'Drafting', progress: 40, notes: 'Rapikan latar belakang dan sitasi jurnal terbaru.' },
+        { id: 'sk2', name: 'BAB II — Tinjauan Pustaka', target: '2027-03-01', status: 'Belum Mulai', progress: 0, notes: '' },
+        { id: 'sk3', name: 'BAB III — Metodologi Penelitian', target: '2027-04-01', status: 'Belum Mulai', progress: 0, notes: '' },
+        { id: 'sk4', name: 'BAB IV — Hasil & Pembahasan', target: '2027-05-15', status: 'Belum Mulai', progress: 0, notes: '' },
+        { id: 'sk5', name: 'BAB V — Kesimpulan, Revisi & Sidang', target: '2027-06-30', status: 'Belum Mulai', progress: 0, notes: '' }
+      ]);
+
+      const SKRIPSI_MOODS = [
+        {
+          key: 'onfire',
+          emoji: '🔥',
+          label: 'On Fire',
+          heading: 'Momentum emas, gas tipis-tipis tapi konsisten!',
+          msg: 'Selagi energi dan idemu lagi mengalir deras, tuliskan semua poin pentingnya dulu tanpa terlalu perfeksionis. Editing bisa belakangan — yang penting progres jalan! ✨'
+        },
+        {
+          key: 'tenang',
+          emoji: '☁️',
+          label: 'Fokus Tenang',
+          heading: 'Ritme tenang adalah kunci skripsi selesai tepat waktu.',
+          msg: 'Pasang timer 25 menit, matikan distraksi sejenak, lalu selesaikan satu sub-bab kecil. Langkah stabilmu di 2027 ini sangat berarti 💙'
+        },
+        {
+          key: 'buntu',
+          emoji: '🌀',
+          label: 'Lagi Buntu',
+          heading: 'Writer\'s block itu normal, jangan menyalahkan diri ya!',
+          msg: 'Tulis saja kerangka poin kasar atau baca ulang 1 jurnal referensi selama 10 menit. Ingat: paragraf jelek yang sudah tertulis jauh lebih baik daripada halaman kosong.'
+        },
+        {
+          key: 'capek',
+          emoji: '🌧️',
+          label: 'Capek / Burnout',
+          heading: 'Istirahat sebentar juga bagian dari proses skripsi 🧸',
+          msg: 'Tarik napas dalam, minum air putih, dan beri jeda matamu 15 menit. Setelah segar, cukup rapikan daftar pustaka atau 1 paragraf kecil saja hari ini.'
+        },
+        {
+          key: 'overwhelmed',
+          emoji: '💧',
+          label: 'Overwhelmed',
+          heading: 'Pecah gajah besar menjadi potongan mungil ☁️',
+          msg: 'Jangan lihat seluruh skripsi sekaligus. Fokus ke SATU kalimat pembuka atau SATU catatan revisi saja sekarang. Di tahun 2027 ini kamu sedang membuktikan betapa tangguhnya dirimu!'
+        }
+      ];
+
+      document.getElementById('skripsi-title-input').value = skripsiMeta.title || '';
+      document.getElementById('skripsi-advisor-input').value = skripsiMeta.advisor || '';
+
+      let skMetaTimer;
+      function saveSkripsiMeta() {
+        skripsiMeta = {
+          title: document.getElementById('skripsi-title-input').value,
+          advisor: document.getElementById('skripsi-advisor-input').value
+        };
+        clearTimeout(skMetaTimer);
+        skMetaTimer = setTimeout(() => Storage.set('skripsi_meta', skripsiMeta), 350);
+      }
+      document.getElementById('skripsi-title-input').addEventListener('input', saveSkripsiMeta);
+      document.getElementById('skripsi-advisor-input').addEventListener('input', saveSkripsiMeta);
+
+      function renderSkripsiMood() {
+        const container = document.getElementById('skripsi-mood-buttons');
+        container.innerHTML = '';
+        SKRIPSI_MOODS.forEach(m => {
+          const active = skripsiMood === m.key;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `flex flex-col items-center justify-center py-2.5 px-2 rounded-2xl border text-xs font-bold transition-all ${
+            active ? 'bg-cloud-500 text-white border-cloud-600 shadow-md scale-[1.03]' : 'bg-white/80 hover:bg-cloud-50 text-cloud-800 border-white'
+          }`;
+          btn.innerHTML = `<span class="text-xl">${m.emoji}</span><span class="mt-1">${m.label}</span>`;
+          btn.addEventListener('click', () => {
+            skripsiMood = m.key;
+            Storage.set('skripsi_mood', skripsiMood);
+            renderSkripsiMood();
+            showToast(`Semangat skripsi! Mood: ${m.label} ${m.emoji}`);
+            if (['buntu', 'capek', 'overwhelmed'].includes(m.key)) {
+              petReact('cheer', 'Meow~ Nggak usah buru-buru, cukup 1 paragraf kecil aja hari ini. Aku nemenin! 🎓💙', 7000);
+            } else {
+              petReact('happy', 'Wah lagi semangat skripsi! Gas tipis-tipis, pasti ACC! ✨🐾', 4800);
+            }
+          });
+          container.appendChild(btn);
+        });
+
+        const box = document.getElementById('skripsi-motivation-box');
+        const found = SKRIPSI_MOODS.find(m => m.key === skripsiMood);
+        box.classList.toggle('hidden', !found);
+        if (found) {
+          document.getElementById('skripsi-mood-icon').textContent = found.emoji;
+          document.getElementById('skripsi-mood-heading').textContent = found.heading;
+          document.getElementById('skripsi-mood-message').textContent = found.msg;
+        }
+      }
+
+      function renderSkripsiChapters() {
+        const list = document.getElementById('skripsi-chapters-list');
+        const avg = skripsiChapters.length
+          ? Math.round(skripsiChapters.reduce((sum, c) => sum + (Number(c.progress) || 0), 0) / skripsiChapters.length)
+          : 0;
+        document.getElementById('skripsi-overall-pct').textContent = `${avg}%`;
+        document.getElementById('skripsi-overall-bar').style.width = `${avg}%`;
+
+        if (!skripsiChapters.length) {
+          list.innerHTML = `<div class="text-center py-6 text-xs text-cloud-500 bg-white/50 rounded-xl border border-dashed border-cloud-200">Belum ada bab atau tugas skripsi. Tambahkan langkah pertamamu 🎓</div>`;
+          return;
+        }
+
+        list.innerHTML = '';
+        skripsiChapters.forEach(chap => {
+          const statusStyle = chap.status === 'ACC'
+            ? 'bg-emerald-100 text-emerald-700 border-emerald-200'
+            : chap.status === 'Revisi'
+              ? 'bg-rose-100 text-rose-700 border-rose-200'
+              : chap.status === 'Drafting'
+                ? 'bg-cloud-100 text-cloud-800 border-cloud-300'
+                : 'bg-slate-100 text-slate-700 border-slate-200';
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-2xl bg-white/85 border border-white shadow-sm space-y-3';
+          card.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h4 class="font-serif text-xl font-bold text-cloud-900">${escapeHtml(chap.name)}</h4>
+                <p class="text-[11px] text-cloud-600 font-medium">Target: ${formatDateID(chap.target)}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <select class="sk-status text-xs font-bold px-2.5 py-1 rounded-full border ${statusStyle}">
+                  <option value="Belum Mulai" ${chap.status === 'Belum Mulai' ? 'selected' : ''}>Belum Mulai</option>
+                  <option value="Drafting" ${chap.status === 'Drafting' ? 'selected' : ''}>Drafting</option>
+                  <option value="Revisi" ${chap.status === 'Revisi' ? 'selected' : ''}>Revisi</option>
+                  <option value="ACC" ${chap.status === 'ACC' ? 'selected' : ''}>ACC ✅</option>
+                </select>
+                <button type="button" class="del-sk text-cloud-400 hover:text-rose-500 font-bold text-base px-1" title="Hapus">×</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <input type="range" min="0" max="100" step="5" value="${chap.progress}" class="sk-range flex-1 accent-cloud-500 clickable" />
+              <span class="sk-pct text-xs font-bold text-cloud-800 w-10 text-right">${chap.progress}%</span>
+            </div>
+            <input type="text" value="${escapeHtml(chap.notes || '')}" placeholder="Catatan revisi / bimbingan dosen..." class="sk-note w-full rounded-xl bg-cloud-50/70 border border-cloud-200/80 px-3 py-2 text-xs text-cloud-900" />
+          `;
+
+          card.querySelector('.sk-status').addEventListener('change', (e) => {
+            chap.status = e.target.value;
+            if (chap.status === 'ACC') chap.progress = 100;
+            Storage.set('skripsi_chapters', skripsiChapters);
+            renderSkripsiChapters();
+            showToast(`Status "${chap.name}" → ${chap.status} 🎓`);
+          });
+
+          card.querySelector('.sk-range').addEventListener('input', (e) => {
+            chap.progress = Number(e.target.value);
+            card.querySelector('.sk-pct').textContent = `${chap.progress}%`;
+            if (chap.progress === 100) chap.status = 'ACC';
+            else if (chap.progress > 0 && chap.status === 'Belum Mulai') chap.status = 'Drafting';
+          });
+          card.querySelector('.sk-range').addEventListener('change', () => {
+            Storage.set('skripsi_chapters', skripsiChapters);
+            renderSkripsiChapters();
+            showToast('Progres skripsi diperbarui ✨');
+          });
+
+          let noteTm;
+          card.querySelector('.sk-note').addEventListener('input', (e) => {
+            chap.notes = e.target.value;
+            clearTimeout(noteTm);
+            noteTm = setTimeout(() => Storage.set('skripsi_chapters', skripsiChapters), 350);
+          });
+
+          card.querySelector('.del-sk').addEventListener('click', () => {
+            skripsiChapters = skripsiChapters.filter(x => x.id !== chap.id);
+            Storage.set('skripsi_chapters', skripsiChapters);
+            renderSkripsiChapters();
+            showToast('Item skripsi dihapus', 'delete');
+          });
+
+          list.appendChild(card);
+        });
+      }
+
+      document.getElementById('skripsi-add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('skripsi-chap-name').value.trim();
+        const target = document.getElementById('skripsi-chap-target').value;
+        const status = document.getElementById('skripsi-chap-status').value;
+        if (!name) return;
+        skripsiChapters.push({
+          id: uid(),
+          name,
+          target,
+          status,
+          progress: status === 'ACC' ? 100 : status === 'Drafting' ? 25 : 0,
+          notes: ''
+        });
+        Storage.set('skripsi_chapters', skripsiChapters);
+        document.getElementById('skripsi-chap-name').value = '';
+        renderSkripsiChapters();
+        showToast(`"${name}" ditambahkan ke tracker skripsi 🎓`);
+      });
+
+      renderSkripsiMood();
+      renderSkripsiChapters();
+
+      // ---------------------------------------------------------
+      // 11. SKRIPSI REFLEKSI ("CERITA DONG...") & PENGINGAT BIMBINGAN
+      // ---------------------------------------------------------
+      const skripsiStoryTextarea = document.getElementById('skripsi-story-textarea');
+      const skripsiStoryStatus = document.getElementById('skripsi-story-status');
+      skripsiStoryTextarea.value = Storage.get('skripsi_story', '');
+
+      let skripsiStoryTimer;
+      skripsiStoryTextarea.addEventListener('input', () => {
+        skripsiStoryStatus.textContent = 'Menyimpan...';
+        clearTimeout(skripsiStoryTimer);
+        skripsiStoryTimer = setTimeout(() => {
+          Storage.set('skripsi_story', skripsiStoryTextarea.value);
+          skripsiStoryStatus.textContent = 'Tersimpan otomatis ☁️';
+        }, 350);
+      });
+
+      document.getElementById('skripsi-story-save-btn').addEventListener('click', () => {
+        Storage.set('skripsi_story', skripsiStoryTextarea.value);
+        skripsiStoryStatus.textContent = 'Tersimpan ☁️';
+        showToast('Cerita progres skripsimu berhasil disimpan 💙');
+      });
+
+      let guidanceList = Storage.get('skripsi_guidance', []);
+
+      function renderGuidanceList() {
+        const container = document.getElementById('guidance-list');
+        const activeCount = guidanceList.filter(g => !g.done).length;
+        document.getElementById('guidance-count-badge').textContent = `${activeCount} aktif`;
+
+        if (!guidanceList.length) {
+          container.innerHTML = `<div class="text-center py-5 text-xs text-cloud-500 bg-white/55 rounded-xl border border-dashed border-cloud-200">Belum ada jadwal bimbingan tercatat. Tambahkan jadwal berikutnya di atas 🗓️</div>`;
+          return;
+        }
+
+        // Sort: upcoming (not done) earliest first, then completed
+        const sorted = [...guidanceList].sort((a, b) => {
+          if (a.done !== b.done) return a.done ? 1 : -1;
+          return `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`);
+        });
+
+        container.innerHTML = '';
+        sorted.forEach(item => {
+          const card = document.createElement('div');
+          card.className = `p-3.5 rounded-2xl border transition ${
+            item.done ? 'bg-emerald-50/75 border-emerald-200 opacity-80' : 'bg-white/85 border-white shadow-sm'
+          }`;
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                    item.done ? 'bg-emerald-100 text-emerald-700' : 'bg-cloud-100 text-cloud-800'
+                  }">
+                    🗓️ ${formatDateID(item.date)} · ${escapeHtml(item.time || '--:--')}
+                  </span>
+                  ${item.done ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-white">Selesai ✓</span>' : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Mendatang</span>'}
+                </div>
+                <p class="font-bold text-sm ${item.done ? 'line-through text-cloud-500' : 'text-cloud-900'}">${escapeHtml(item.topic)}</p>
+                ${item.note ? `<p class="text-xs text-cloud-600 leading-snug">Catatan: ${escapeHtml(item.note)}</p>` : ''}
+              </div>
+              <div class="flex flex-col gap-1 shrink-0">
+                <button type="button" class="toggle-guidance px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                  item.done ? 'bg-cloud-100 text-cloud-700 hover:bg-cloud-200' : 'bg-emerald-500 hover:bg-emerald-600 text-white'
+                }">${item.done ? 'Batal' : 'Selesai'}</button>
+                <button type="button" class="del-guidance px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-500 text-[11px] font-bold transition">Hapus</button>
+              </div>
+            </div>
+          `;
+          card.querySelector('.toggle-guidance').addEventListener('click', () => {
+            item.done = !item.done;
+            Storage.set('skripsi_guidance', guidanceList);
+            renderGuidanceList();
+            showToast(item.done ? 'Alhamdulillah, bimbingan ditandai selesai! 🎓' : 'Status jadwal bimbingan dibuka kembali', 'info');
+          });
+          card.querySelector('.del-guidance').addEventListener('click', () => {
+            guidanceList = guidanceList.filter(g => g.id !== item.id);
+            Storage.set('skripsi_guidance', guidanceList);
+            renderGuidanceList();
+            showToast('Jadwal bimbingan dihapus', 'delete');
+          });
+          container.appendChild(card);
+        });
+      }
+
+      document.getElementById('guidance-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const date = document.getElementById('guidance-date').value;
+        const time = document.getElementById('guidance-time').value;
+        const topic = document.getElementById('guidance-topic').value.trim();
+        const note = document.getElementById('guidance-note').value.trim();
+        if (!date || !topic) return;
+        guidanceList.push({ id: uid(), date, time, topic, note, done: false });
+        Storage.set('skripsi_guidance', guidanceList);
+        document.getElementById('guidance-topic').value = '';
+        document.getElementById('guidance-note').value = '';
+        renderGuidanceList();
+        showToast('Jadwal bimbingan berhasil disimpan! 🗓️');
+      });
+
+      renderGuidanceList();
+
+      // ---------------------------------------------------------
+      // 12. CUSTOM SPINNING VINYL CURSOR (FOLLOW MOUSE + SPIN ON HOVER)
+      // ---------------------------------------------------------
+      const supportsFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const vinylCursorEl = document.getElementById('vinyl-custom-cursor');
+
+      if (supportsFinePointer && vinylCursorEl) {
+        document.body.classList.add('vinyl-cursor-active');
+        const INTERACTIVE_SELECTOR = [
+          'a', 'button', 'nav', '.nav-btn', '[role="button"]', 'select', 'summary',
+          'label', 'input[type="checkbox"]', 'input[type="radio"]', 'input[type="range"]',
+          'input[type="date"]', 'input[type="time"]', 'input[type="file"]',
+          '.clickable', '.cork-item', '#keychain-polaroid-btn'
+        ].join(', ');
+        const TEXT_INPUT_SELECTOR = 'input[type="text"], input[type="password"], input[type="number"], textarea';
+
+        document.addEventListener('pointermove', (e) => {
+          vinylCursorEl.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+          if (!vinylCursorEl.classList.contains('is-visible')) {
+            vinylCursorEl.classList.add('is-visible');
+          }
+          const target = e.target;
+          const isText = target && target.closest && !!target.closest(TEXT_INPUT_SELECTOR);
+          const isInteractive = !isText && target && target.closest && !!target.closest(INTERACTIVE_SELECTOR);
+          vinylCursorEl.classList.toggle('is-text-input', isText);
+          vinylCursorEl.classList.toggle('is-hovering', isInteractive);
+        }, { passive: true });
+
+        document.addEventListener('pointerdown', () => vinylCursorEl.classList.add('is-pressed'));
+        document.addEventListener('pointerup', () => vinylCursorEl.classList.remove('is-pressed'));
+        document.addEventListener('mouseleave', () => vinylCursorEl.classList.remove('is-visible'));
+        document.addEventListener('mouseenter', () => vinylCursorEl.classList.add('is-visible'));
+      }
+
+      // ---------------------------------------------------------
+      // 13. FLOATING CAT MASCOT COMPANION CONTROLLER
+      // ---------------------------------------------------------
+      const catSvg = document.getElementById('cat-pet-svg');
+      const catBtn = document.getElementById('cat-pet-btn');
+      const catStage = document.getElementById('cat-pet-stage');
+      const catBubble = document.getElementById('cat-speech-bubble');
+      const catBubbleText = document.getElementById('cat-speech-text');
+      const catHideBtn = document.getElementById('cat-hide-btn');
+      const catShowBtn = document.getElementById('cat-show-btn');
+
+      const CAT_QUOTES = [
+        'Semangat ya buat 2027-nya! ☁️💙',
+        'Jangan lupa minum air dulu~ 💧',
+        'Meow! Kamu hebat hari ini ✨',
+        'Pelan-pelan aja, langkah kecil tetap kemajuan 🐾',
+        'Tarik napas dulu yuk, bahumu udah tegang belum? 🎀',
+        'Skripsi, ibadah, karir — satu per satu pasti beres! 🌤️',
+        'Meow~ Aku bangga banget sama usahamu hari ini 💙',
+        'Jangan lupa istirahat kalau mata mulai lelah ya 🌙'
+      ];
+
+      let catQuoteIdx = 0;
+      let catBaseMood = 'normal';
+      let catIsHovered = false;
+      let catMoodTimer = null;
+      let catBubbleTimer = null;
+      let catIdleTimer = null;
+
+      function isNightTime() {
+        const h = new Date().getHours();
+        return h >= 21 || h < 5;
+      }
+
+      function applyCatMood(mood) {
+        if (!catSvg) return;
+        catSvg.setAttribute('data-mood', mood);
+      }
+
+      function showCatBubble(message, duration = 4800) {
+        if (!catBubble || !catBubbleText) return;
+        catBubbleText.textContent = message;
+        catBubble.classList.add('is-open');
+        clearTimeout(catBubbleTimer);
+        catBubbleTimer = setTimeout(() => {
+          catBubble.classList.remove('is-open');
+        }, duration);
+      }
+
+      function petReact(mood, speechMsg = '', duration = 4800) {
+        catBaseMood = mood;
+        if (!catIsHovered) applyCatMood(mood);
+        if (mood === 'happy' || mood === 'cheer') {
+          catBtn.classList.remove('cat-bouncing');
+          void catBtn.offsetWidth;
+          catBtn.classList.add('cat-bouncing');
+        }
+        if (speechMsg) showCatBubble(speechMsg, duration);
+        clearTimeout(catMoodTimer);
+        if (mood !== 'normal' && mood !== 'sleepy') {
+          catMoodTimer = setTimeout(() => {
+            catBaseMood = isNightTime() ? 'sleepy' : 'normal';
+            if (!catIsHovered) applyCatMood(catBaseMood);
+          }, duration);
+        }
+      }
+
+      function resetCatIdleTimer() {
+        if (catBaseMood === 'sleepy' && !isNightTime()) {
+          catBaseMood = 'normal';
+          if (!catIsHovered) applyCatMood('normal');
+        }
+        clearTimeout(catIdleTimer);
+        catIdleTimer = setTimeout(() => {
+          if (catBaseMood === 'normal') {
+            catBaseMood = 'sleepy';
+            if (!catIsHovered) applyCatMood('sleepy');
+          }
+        }, 45000);
+      }
+
+      // Hover -> Surprised / Enthusiastic big eyes
+      catBtn.addEventListener('mouseenter', () => {
+        catIsHovered = true;
+        applyCatMood('surprised');
+      });
+      catBtn.addEventListener('mouseleave', () => {
+        catIsHovered = false;
+        applyCatMood(catBaseMood);
+      });
+
+      // Click -> Bounce + Random Warm Encouraging Speech Bubble
+      catBtn.addEventListener('click', () => {
+        resetCatIdleTimer();
+        const quote = CAT_QUOTES[catQuoteIdx % CAT_QUOTES.length];
+        catQuoteIdx = (catQuoteIdx + 1) % CAT_QUOTES.length;
+        petReact('happy', quote, 4800);
+      });
+
+      // Hide / Show Toggle persisted in planner2_pet_hidden
+      function renderPetVisibility() {
+        const hidden = Storage.get('pet_hidden', false);
+        catStage.classList.toggle('hidden', hidden);
+        catBubble.classList.toggle('hidden', hidden);
+        catShowBtn.classList.toggle('hidden', !hidden);
+      }
+
+      catHideBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        Storage.set('pet_hidden', true);
+        catBubble.classList.remove('is-open');
+        renderPetVisibility();
+        showToast('Kucing istirahat dulu~ Klik 🐾 untuk memanggil lagi', 'info');
+      });
+
+      catShowBtn.addEventListener('click', () => {
+        Storage.set('pet_hidden', false);
+        renderPetVisibility();
+        petReact('happy', 'Meow! Aku kembali nemenin kamu ☁️💙', 4000);
+      });
+
+      // Idle detection across user activity
+      ['pointerdown', 'keydown', 'scroll'].forEach(evt => {
+        window.addEventListener(evt, resetCatIdleTimer, { passive: true });
+      });
+
+      catBaseMood = isNightTime() ? 'sleepy' : 'normal';
+      applyCatMood(catBaseMood);
+      renderPetVisibility();
+      resetCatIdleTimer();
+
+      // Focus password input on load
+      lockInput.focus();
+    })();
+  </script>
+</body>
+</html>
